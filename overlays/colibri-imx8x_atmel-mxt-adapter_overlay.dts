@@ -19,8 +19,8 @@
 &atmel_mxt_ts {
 	pinctrl-0 = <&pinctrl_atmel_adap>;
 	interrupt-parent = <&lsio_gpio0>;
-	interrupts = <21 IRQ_TYPE_EDGE_FALLING>;		/* SODIMM 28 */
-	reset-gpios = <&lsio_gpio0 22 GPIO_ACTIVE_HIGH>;	/* SODIMM 30 */
+	interrupts = <21 IRQ_TYPE_EDGE_FALLING>;	/* SODIMM 28 */
+	reset-gpios = <&lsio_gpio0 22 GPIO_ACTIVE_LOW>;	/* SODIMM 30 */
 	status = "okay";
 };
 
