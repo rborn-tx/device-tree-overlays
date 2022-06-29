@@ -24,16 +24,3 @@
 &i2c1 {
 	status = "okay";
 };
-
-/* PWM <B> */
-&pwm5 {
-	/* Pin already used by atmel_mxt_ts touchscreen */
-	status = "disabled";
-};
-
-/* PWM <C> */
-&pwm6 {
-	/* Pin already used by atmel_mxt_ts touchscreen */
-	status = "disabled";
-};
-
