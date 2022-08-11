@@ -50,6 +50,7 @@ dtb-y += touch-atmel-mxt_overlay.dtbo
 dtb-y += verdin-imx8mm_disable_can1.dtbo
 dtb-y += verdin-imx8mm_lt8912_overlay.dtbo
 dtb-y += verdin-imx8mm_ov5640_overlay.dtbo
+dtb-y += verdin-imx8mm_hmp.dtbo
 dtb-y += verdin-imx8mm_sn65dsi84-lt170410_overlay.dtbo
 dtb-y += verdin-imx8mm_sn65dsi84_overlay.dtbo
 dtb-y += verdin-imx8mp_lt8912_overlay.dtbo
