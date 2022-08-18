@@ -28,15 +28,11 @@
 	status = "okay";
 };
 
-&hdmimix_clk {
-	status = "okay";
-};
-
-&hdmimix_reset {
-	status = "okay";
-};
-
 &hdmiphy {
+	status = "okay";
+};
+
+&hdmi_blk_ctrl {
 	status = "okay";
 };
 
