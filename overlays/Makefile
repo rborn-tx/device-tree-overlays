@@ -63,6 +63,7 @@ dtb-y += verdin-imx8mp_native-hdmi_overlay.dtbo
 dtb-y += verdin-imx8mp_ov5640_overlay.dtbo
 dtb-y += verdin-imx8mp_sn65dsi84-lt170410_overlay.dtbo
 dtb-y += verdin-imx8mp_sn65dsi84_overlay.dtbo
+dtb-y += verdin-imx8mp_spidev_overlay.dtbo
 
 targets += $(dtb-y)
 always  := $(dtb-y)
