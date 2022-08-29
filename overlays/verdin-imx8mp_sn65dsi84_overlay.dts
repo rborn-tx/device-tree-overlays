@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 /*
- * Copyright 2020-2021 Toradex
+ * Copyright 2020-2022 Toradex
  */
 
 // Verdin DSI to LVDS Adapter orderable at Toradex.
@@ -29,12 +29,20 @@
 	status = "okay";
 };
 
-&lvds_ti_sn65dsi83 {
+&lvds_ti_sn65dsi84 {
 	status = "okay";
 
-	port {
-		dsi85_in: endpoint {
-			remote-endpoint = <&mipi_dsi_bridge1_out>;
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			dsi84_in: endpoint {
+				data-lanes = <1 2 3 4>;
+				remote-endpoint = <&mipi_dsi_bridge1_out>;
+			};
 		};
 	};
 };
@@ -46,8 +54,8 @@
 
 	port@1 {
 		mipi_dsi_bridge1_out: endpoint {
-			remote-endpoint = <&dsi85_in>;
 			attach-bridge;
+			remote-endpoint = <&dsi84_in>;
 		};
 	};
 };
