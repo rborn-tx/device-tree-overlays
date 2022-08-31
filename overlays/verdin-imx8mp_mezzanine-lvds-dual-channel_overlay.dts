@@ -49,9 +49,8 @@
 	status = "okay";
 };
 
-&panel_lvds {
-	backlight = <&backlight_mezzanine>;
-	data-mapping = "jeida-18";
+&panel_lvds_mez {
+	data-mapping = "jeida-24";
 	height-mm = <194>;
 	width-mm = <345>;
 	status = "okay";
