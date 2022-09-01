@@ -39,6 +39,7 @@ dtb-y += colibri-imx6ull_atmel-mxt-adapter_overlay.dtbo
 dtb-y += colibri-imx6ull_atmel-mxt-connector_overlay.dtbo
 dtb-y += colibri-imx6ull_parallel-rgb-lvds_overlay.dtbo
 dtb-y += colibri-imx6ull_parallel-rgb_overlay.dtbo
+dtb-y += colibri-imx6ull_spidev_overlay.dtbo
 dtb-y += colibri-imx7_ad7879_overlay.dtbo
 dtb-y += colibri-imx7_atmel-mxt-adapter_overlay.dtbo
 dtb-y += colibri-imx7_atmel-mxt-connector_overlay.dtbo
