@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2022 Toradex
+ */
+
+// Enable the LVDS interface on the Apalis iMX6 with a connected
+// capacitive touch 10.1" LVDS display.
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "toradex,apalis_imx6q";
+};
+
+#include "apalis-imx6_atmel-mxt_overlay.dtsi"
+#include "apalis-imx6_lvds_overlay.dtsi"
+#include "display-lt170410_overlay.dtsi"

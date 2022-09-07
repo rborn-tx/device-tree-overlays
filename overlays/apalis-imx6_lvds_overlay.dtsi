@@ -1,16 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 /*
- * Copyright 2020-2021 Toradex
+ * Copyright 2020-2022 Toradex
  */
 
-// Enable the LVDS interface on the Apalis iMX6Q. Make sure to also select a valid display configuration.
-
-/dts-v1/;
-/plugin/;
-
-/ {
-	compatible = "toradex,apalis_imx6q";
-};
+// LVDS interface on the Apalis iMX6.
 
 &backlight {
 	status = "okay";
