@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2020-2022 Toradex
+ */
+
+// Resistive STMPE touch controller for the 7" display orderable
+// at Toradex.
+
+&stmpe_ts {
+	status = "okay";
+};

@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2022 Toradex
+ */
+
+// Enable the parallel RGB interface on the Colibri iMX6 with a
+// connected resistive touch 7" display.
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/dts-v1/;
+/plugin/;
+
+/ {
+        compatible = "toradex,colibri_imx6dl";
+};
+
+#include "colibri-imx6_parallel-rgb_overlay.dtsi"
+#include "colibri-imx6_stmpe-ts_overlay.dtsi"
+#include "display-lt161010_overlay.dtsi"
