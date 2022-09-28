@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2021-2022 Toradex
+ */
+
+// Enable the parallel RGB interface on the Colibri iMX6ULL.
+
+&backlight {
+	status = "okay";
+};
+
+&lcdif {
+	status = "okay";
+};
+
+&panel_dpi {
+	data-mapping = "bgr666";
+	status = "okay";
+};
+
+&pwm4 {
+	status = "okay";
+};

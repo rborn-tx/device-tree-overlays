@@ -1,17 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 /*
- * Copyright 2021 Toradex
+ * Copyright 2021-2022 Toradex
  */
 
-// Atmel touchscreen for the 7inch and 10inch capacitive display orderable at
-// Toradex. Compatible with a Capacitive Touch Connector.
-
-/dts-v1/;
-/plugin/;
-
-/ {
-	compatible = "toradex,colibri-imx6ull-emmc";
-};
+// Atmel MXT capacitive touch controller for the 7" and 10.1" displays
+// orderable at Toradex. Compatible with a Capacitive Touch Connector.
 
 &atmel_mxt_ts {
 	status = "okay";
