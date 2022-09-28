@@ -43,12 +43,12 @@ dtb-y += colibri-imx6ull_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += colibri-imx6ull_panel-res-touch-7inch_overlay.dtbo
 dtb-y += colibri-imx6ull_spidev_overlay.dtbo
 dtb-y += colibri-imx6ull_vga-640x480_overlay.dtbo
-dtb-y += colibri-imx7_ad7879_overlay.dtbo
-dtb-y += colibri-imx7_atmel-mxt-adapter_overlay.dtbo
-dtb-y += colibri-imx7_atmel-mxt-connector_overlay.dtbo
-dtb-y += colibri-imx7_parallel-rgb-lvds-rgb24-single_overlay.dtbo
-dtb-y += colibri-imx7_parallel-rgb_overlay.dtbo
+dtb-y += colibri-imx7_panel-cap-touch-7inch_overlay.dtbo
+dtb-y += colibri-imx7_panel-cap-touch-7inch_adapter_overlay.dtbo
+dtb-y += colibri-imx7_panel-cap-touch-10inch-lvds_overlay.dtbo
+dtb-y += colibri-imx7_panel-res-touch-7inch_overlay.dtbo
 dtb-y += colibri-imx7_spidev_overlay.dtbo
+dtb-y += colibri-imx7_vga-640x480_overlay.dtbo
 dtb-y += verdin-imx8mm_spidev_overlay.dtbo
 dtb-y += verdin-imx8mp_spidev_overlay.dtbo
 
