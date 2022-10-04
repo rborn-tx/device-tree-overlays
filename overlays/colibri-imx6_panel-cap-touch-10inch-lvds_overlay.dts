@@ -17,6 +17,6 @@
         compatible = "toradex,colibri_imx6dl";
 };
 
-#include "colibri-imx6_atmel-mxt-adapter_overlay.dtsi"
+#include "colibri-imx6_atmel-mxt-connector_overlay.dtsi"
 #include "colibri-imx6_parallel-rgb-lvds_overlay.dtsi"
 #include "display-dpi-lt170410_overlay.dtsi"
