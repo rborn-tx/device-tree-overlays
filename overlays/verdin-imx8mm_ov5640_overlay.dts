@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 /*
- * Copyright 2020-2021 Toradex
+ * Copyright 2020-2022 Toradex
  */
 
 // CSI Camera Module 5MP OV5640 previously orderable at Toradex.
@@ -62,7 +62,6 @@
 };
 
 &mipi_csi_1 {
-	mipi-phy-supply = <&reg_mipi_phy>;
 	status = "okay";
 
 	port {
