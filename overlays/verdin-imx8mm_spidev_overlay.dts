@@ -3,7 +3,7 @@
  * Copyright 2022 Toradex
  */
 
-// Verdin imx8mm spidev
+// Verdin iMX8M Mini spidev
 
 /dts-v1/;
 /plugin/;
