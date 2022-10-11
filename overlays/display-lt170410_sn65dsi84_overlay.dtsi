@@ -6,14 +6,9 @@
 // Verdin DSI to LVDS Adapter with connected LT170410 display (10 inch) with a
 // resolution of 1280x800 pixel. Adapter and display can be ordered at Toradex.
 
-/dts-v1/;
-/plugin/;
-
-/ {
-	compatible = "toradex,verdin-imx8mp";
-};
-
 &lvds_ti_sn65dsi84 {
+	status = "okay";
+
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;

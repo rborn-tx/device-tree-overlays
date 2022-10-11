@@ -12,6 +12,13 @@
 	compatible = "toradex,verdin-imx8mp";
 };
 
+#include "verdin-imx8_mipi-dsi-to-sn65dsi84.dtsi"
+#include "display-lt170410_sn65dsi84_overlay.dtsi"
+
+&atmel_mxt_ts {
+	status = "okay";
+};
+
 &backlight {
 	status = "okay";
 };
@@ -27,37 +34,6 @@
 /* LCDIF to MIPI-DSI */
 &lcdif1 {
 	status = "okay";
-};
-
-&lvds_ti_sn65dsi84 {
-	status = "okay";
-
-	ports {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		port@0 {
-			reg = <0>;
-
-			dsi84_in: endpoint {
-				data-lanes = <1 2 3 4>;
-				remote-endpoint = <&mipi_dsi_bridge1_out>;
-			};
-		};
-	};
-};
-
-&mipi_dsi {
-	#address-cells = <1>;
-	#size-cells = <0>;
-	status = "okay";
-
-	port@1 {
-		mipi_dsi_bridge1_out: endpoint {
-			attach-bridge;
-			remote-endpoint = <&dsi84_in>;
-		};
-	};
 };
 
 &mix_gpu_ml {

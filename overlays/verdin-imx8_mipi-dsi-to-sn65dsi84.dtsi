@@ -1,33 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 /*
- * Copyright 2020-2022 Toradex
+ * Copyright 2022 Toradex
  */
 
-// Verdin DSI to LVDS Adapter orderable at Toradex.
-
-/dts-v1/;
-/plugin/;
-
-/ {
-	compatible = "toradex,verdin-imx8mm";
-};
-
-&backlight {
-	status = "okay";
-};
-
-&gpu {
-	status = "okay";
-};
-
-/* Verdin I2C_1 */
-&i2c4 {
-	status = "okay";
-};
-
-&lcdif {
-	status = "okay";
-};
+// Common Code to setup MIPI DSI to SN65DSI84
 
 &lvds_ti_sn65dsi84 {
 	status = "okay";
