@@ -12,6 +12,10 @@
 	compatible = "toradex,verdin-imx8mp";
 };
 
+&atmel_mxt_ts_mezzanine {
+	status = "okay";
+};
+
 &backlight_mezzanine {
 	status = "okay";
 };
