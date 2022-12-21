@@ -20,13 +20,13 @@ HOSTCC := gcc $(DTS_INCLUDES)
 PWD := $(shell pwd)
 
 dtb-y += apalis-imx8_ar0521_overlay.dtbo
-dtb-y += apalis-imx8_atmel-mxt_overlay.dtbo
 dtb-y += apalis-imx8_hdmi_overlay.dtbo
-dtb-y += apalis-imx8_lvds_overlay.dtbo
-dtb-y += apalis-imx8_mezzanine-can_overlay.dtbo
-dtb-y += apalis-imx8_mezzanine_lvds_overlay.dtbo
+dtb-y += apalis-imx8_mezzanine_can_overlay.dtbo
 dtb-y += apalis-imx8_mezzanine_ov5640_overlay.dtbo
+dtb-y += apalis-imx8_mezzanine_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += apalis-imx8_ov5640_overlay.dtbo
+dtb-y += apalis-imx8_panel-cap-touch-10inch-lvds_overlay.dtbo
+dtb-y += apalis-imx8_panel-lvds-dual-channel-1080p_overlay.dtbo
 dtb-y += apalis-imx8_resistive-touch_overlay.dtbo
 dtb-y += apalis-imx8_spi1_spidev_overlay.dtbo
 dtb-y += apalis-imx8_spi2_spidev_overlay.dtbo
