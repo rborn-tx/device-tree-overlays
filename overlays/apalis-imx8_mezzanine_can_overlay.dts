@@ -11,7 +11,7 @@
 #include <dt-bindings/gpio/gpio.h>
 
 / {
-	compatible = "toradex,apalis-imx8";
+	compatible = "toradex,apalis-imx8", "toradex,apalis-imx8-v1.1";
 };
 
 /* Please note atmel_mxt_ts node should be disabled */

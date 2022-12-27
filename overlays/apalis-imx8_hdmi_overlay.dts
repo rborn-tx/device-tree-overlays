@@ -8,7 +8,7 @@
 /dts-v1/;
 /plugin/;
 / {
-	compatible = "toradex,apalis-imx8";
+	compatible = "toradex,apalis-imx8", "toradex,apalis-imx8-v1.1";
 };
 
 /* Apalis HDMI1 */
