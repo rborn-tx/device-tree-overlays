@@ -5,13 +5,10 @@
 
 // Enable the resistive touch controller (AD7879) on the module
 
-/dts-v1/;
-/plugin/;
-
-/ {
-	compatible = "toradex,colibri-imx8x";
+&ad7879_ts {
+	status = "okay";
 };
 
-&ad7879_ts {
+&i2c1 {
 	status = "okay";
 };

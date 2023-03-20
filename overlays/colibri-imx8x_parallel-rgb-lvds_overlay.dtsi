@@ -5,14 +5,6 @@
 
 // Enable the parallel RGB interface on Colibri iMX8X and the LVDS tranceiver on Iris v2.0
 
-#include <dt-bindings/gpio/gpio.h>
-
-/dts-v1/;
-/plugin/;
-/ {
-	compatible = "toradex,colibri-imx8x";
-};
-
 &adma_pwm {
 	status = "okay";
 };
@@ -58,21 +50,11 @@
 	};
 };
 
-&lsio_gpio3 {
-	/* This turns the LVDS transceiver on */
-	 LVDS_PWRDWN {
-		gpio-hog;
-		gpios = <18 GPIO_ACTIVE_HIGH>;
-		output-high;
-		line-name = "LVDS_PWRDWN";
-	};
-};
-
 &panel_dpi {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_lvds_converter>;
 	status = "okay";
 
+	data-mapping = "bgr666";
 	port {
 		lcd_panel_in: endpoint {
 			remote-endpoint = <&display_lcdfif_out>;

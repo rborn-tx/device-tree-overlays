@@ -11,6 +11,10 @@
 	compatible = "toradex,colibri-imx8x";
 };
 
+&hdmi_connector {
+	status = "okay";
+};
+
 &i2c0_mipi_lvds0 {
 	status = "okay";
 };
