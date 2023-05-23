@@ -30,6 +30,7 @@ dtb-y += apalis-imx6_panel-edt-7inch_overlay.dtbo
 dtb-y += apalis-imx6_panel-res-touch-7inch_overlay.dtbo
 dtb-y += apalis-imx6_spi1_spidev_overlay.dtbo
 dtb-y += apalis-imx6_spi2_spidev_overlay.dtbo
+dtb-y += apalis-imx6_tc358743_overlay.dtbo
 dtb-y += apalis-imx6_vga-640x480_overlay.dtbo
 dtb-y += colibri-imx6_hdmi_overlay.dtbo
 dtb-y += colibri-imx6_panel-cap-touch-7inch_adapter_overlay.dtbo
