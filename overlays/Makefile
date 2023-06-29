@@ -32,6 +32,7 @@ dtb-y += apalis-imx8_spi1_spidev_overlay.dtbo
 dtb-y += apalis-imx8_spi2_spidev_overlay.dtbo
 dtb-y += colibri-imx8x_disable-cm40-uart_overlay.dtbo
 dtb-y += colibri-imx8x_dsihdmi_overlay.dtbo
+dtb-y += colibri-imx8x_hmp_overlay.dtbo
 dtb-y += colibri-imx8x_ov5640_overlay.dtbo
 dtb-y += colibri-imx8x_panel-cap-touch-7inch_overlay.dtbo
 dtb-y += colibri-imx8x_panel-cap-touch-7inch_adapter_overlay.dtbo
