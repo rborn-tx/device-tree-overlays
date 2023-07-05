@@ -10,6 +10,7 @@ DTC_FLAGS := -@
 # to include both architectures.
 KERNEL_INCLUDE = " \
     ${STAGING_KERNEL_DIR}/arch/arm/boot/dts/ \
+    ${STAGING_KERNEL_DIR}/arch/arm/boot/dts/nxp/imx/ \
     ${STAGING_KERNEL_DIR}/arch/arm64/boot/dts/*/ \
 "
 
