@@ -57,6 +57,7 @@ dtb-y += verdin-imx8mm_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-imx8mm_hmp_overlay.dtbo
 dtb-y += verdin-imx8mm_nau8822-btl_overlay.dtbo
 dtb-y += verdin-imx8mm_spidev_overlay.dtbo
+dtb-y += verdin-imx8mp_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-imx8mp_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-imx8mp_nau8822-btl_overlay.dtbo
 dtb-y += verdin-imx8mp_spidev_overlay.dtbo
