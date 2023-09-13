@@ -30,7 +30,6 @@
 	reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
-		ranges;
 
 		rsctable: rsctable@550ff000 {
 			reg = <0 0x550ff000 0 0x1000>;
