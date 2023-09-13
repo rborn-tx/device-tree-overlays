@@ -16,7 +16,7 @@
 };
 
 &{/} {
-	hdmi_connector: hdmi-connector {
+	hdmi-connector {
 		compatible = "hdmi-connector";
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_pwm3_dsi_gpio>;
@@ -32,7 +32,6 @@
 			};
 		};
 	};
-
 };
 
 &dsi_bridge {
@@ -56,13 +55,19 @@
 	status = "okay";
 };
 
+/* Verdin PWM_3_DSI */
+&epwm1 {
+	/* Verdin PWM_3_DSI (SODIMM 19) is used as HDMI HPD / GPIO, disable to avoid conflicts */
+	status = "disabled";
+};
+
 /* Verdin I2C_1 */
 &main_i2c1 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
 
-	hdmi_lontium_lt8912: hdmi@48 {
+	hdmi@48 {
 		compatible = "lontium,lt8912b";
 		reg = <0x48>;
 		pinctrl-names = "default";
@@ -98,10 +103,4 @@
 /* Verdin I2C_2_DSI */
 &main_i2c2 {
 	status = "okay";
-};
-
-/* Verdin PWM_3_DSI */
-&epwm1 {
-	/* Verdin PWM_3_DSI (SODIMM 19) is used as HDMI HPD / GPIO, disable to avoid conflicts */
-	status = "disabled";
 };
