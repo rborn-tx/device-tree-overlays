@@ -14,9 +14,11 @@
 
 #include "verdin-am62_mezzanine_backlight.dtsi"
 
-&{/} {
+/ {
 	compatible = "toradex,verdin-am62";
+};
 
+&{/} {
 	panel-lvds-mez {
 		compatible = "panel-lvds";
 		backlight = <&backlight_mezzanine>;

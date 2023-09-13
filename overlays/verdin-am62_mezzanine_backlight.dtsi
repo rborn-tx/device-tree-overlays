@@ -8,9 +8,11 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/pwm/pwm.h>
 
-&{/} {
+/ {
 	compatible = "toradex,verdin-am62";
+};
 
+&{/} {
 	backlight_mezzanine: backlight-mezzanine {
 		compatible = "pwm-backlight";
 		brightness-levels = <0 45 63 88 119 158 203 255>;
