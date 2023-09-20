@@ -8,10 +8,6 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/pwm/pwm.h>
 
-/ {
-	compatible = "toradex,verdin-am62";
-};
-
 &{/} {
 	backlight_mezzanine: backlight-mezzanine {
 		compatible = "pwm-backlight";
