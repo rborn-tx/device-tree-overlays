@@ -40,9 +40,9 @@
 &panel_lvds {
 	panel-timing {
 		/*
-		 * Take the minimum pixelclock as 71.1 MHz is
-		 * not working on NXP i.MX 8M Mini
+		 * video_pll1 is at 1039500000, take PLL1/15
+		 * otherwise we don't get a picture on NXP i.MX 8M Mini
 		 */
-		clock-frequency = <68900000>;
+		clock-frequency = <69300000>;
 	};
 };
