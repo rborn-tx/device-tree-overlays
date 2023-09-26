@@ -60,6 +60,7 @@ dtb-y += verdin-imx8mp_mezzanine_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-imx8mp_mezzanine_panel-lvds-dual-channel-1080p_overlay.dtbo
 dtb-y += verdin-imx8mp_nau8822-btl_overlay.dtbo
 dtb-y += verdin-imx8mp_ov5640_overlay.dtbo
+dtb-y += verdin-imx8mp_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += verdin-imx8mp_spidev_overlay.dtbo
 
 targets += $(dtb-y)
