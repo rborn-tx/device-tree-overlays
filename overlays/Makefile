@@ -57,6 +57,7 @@ dtb-y += verdin-am62_mezzanine_panel-lvds-dual-channel-1080p_overlay.dtbo
 dtb-y += verdin-am62_nau8822-btl_overlay.dtbo
 dtb-y += verdin-am62_ov5640_overlay.dtbo
 dtb-y += verdin-am62_panel-cap-touch-10inch-dsi_overlay.dtbo
+dtb-y += verdin-am62_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62_spidev_overlay.dtbo
 dtb-y += verdin-imx8mm_nau8822-btl_overlay.dtbo
 dtb-y += verdin-imx8mm_spidev_overlay.dtbo
