@@ -17,12 +17,11 @@
 	compatible = "toradex,verdin-am62";
 };
 
-&{/} {	
-	
+&{/} {
 	backlight_lvds_native: backlight-lvds-native {
 		compatible = "pwm-backlight";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2s_2_d_out_gpio>;		
+		pinctrl-0 = <&pinctrl_i2s_2_d_out_gpio>;
 		brightness-levels = <0 45 63 88 119 158 203 255>;
 		default-brightness-level = <4>;
 		/* Verdin I2S_2_D_OUT as GPIO (SODIMM 46) */
