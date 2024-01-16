@@ -22,6 +22,7 @@ PWD := $(shell pwd)
 
 dtb-y += apalis-imx6_adv7280_overlay.dtbo
 dtb-y += apalis-imx6_hdmi_overlay.dtbo
+dtb-y += apalis-imx6_nau8822-btl_overlay.dtbo
 dtb-y += apalis-imx6_ov5640-v11a_overlay.dtbo
 dtb-y += apalis-imx6_ov5640_overlay.dtbo
 dtb-y += apalis-imx6_panel-cap-touch-7inch_overlay.dtbo
