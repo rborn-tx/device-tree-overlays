@@ -45,13 +45,13 @@
 			hback-porch = <88 88 88>;
 			hfront-porch = <12 72 132>;
 			hsync-active = <0>;
-			hsync-len = <1 16 40>;
+			hsync-len = <1 5 40>;
 			pixelclk-active = <1>;
 			vactive = <800 800 800>;
 			vback-porch = <23 23 23>;
-			vfront-porch = <1 16 49>;
+			vfront-porch = <1 15 49>;
 			vsync-active = <0>;
-			vsync-len = <1 16 20>;
+			vsync-len = <1 10 20>;
 		};
 
 		port {
