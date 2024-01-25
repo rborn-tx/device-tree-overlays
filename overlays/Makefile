@@ -24,6 +24,7 @@ dtb-y += apalis-imx8_hdmi_overlay.dtbo
 dtb-y += apalis-imx8_mezzanine_can_overlay.dtbo
 dtb-y += apalis-imx8_mezzanine_ov5640_overlay.dtbo
 dtb-y += apalis-imx8_mezzanine_panel-cap-touch-10inch-lvds_overlay.dtbo
+dtb-y += apalis-imx8_nau8822-btl_overlay.dtbo
 dtb-y += apalis-imx8_ov5640_overlay.dtbo
 dtb-y += apalis-imx8_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += apalis-imx8_panel-lvds-dual-channel-1080p_overlay.dtbo
