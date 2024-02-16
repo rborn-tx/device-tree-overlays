@@ -81,16 +81,6 @@
 	status = "okay";
 };
 
-/*
- * If the bridge is missing setting up dss will fail. As this bridge
- * isn't available on all SKU disable it here.
- * Thus having an overlay for the DSI output enabled concurrently
- * with this one will not work.
- */
-&dsi_bridge {
-	status = "disabled";
-};
-
 &dss_ports {
 	#address-cells = <1>;
 	#size-cells = <0>;
