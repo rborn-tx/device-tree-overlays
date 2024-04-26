@@ -59,6 +59,15 @@
 			};
 		};
 	};
+
+	reg_dsi_lvds: regulator-dsi-lvds {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+		gpio = <&main_gpio0 31 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
 };
 
 &dsi_bridge {
@@ -101,6 +110,7 @@
 		/* Verdin Verdin DSI_1_INT# (SN65DSI84 IRQ, SODIMM 17, unused) */
 		/* Verdin DSI_1_BKL_EN (SODIMM 21) */
 		enable-gpios = <&main_gpio0 30 GPIO_ACTIVE_HIGH>;
+		vcc-supply = <&reg_dsi_lvds>;
 
 		ports {
 			#address-cells = <1>;
@@ -138,5 +148,6 @@
 		pinctrl-0 = <&pinctrl_dsi1_int>, <&pinctrl_i2s_2_bclk_gpio>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
 		reset-gpios = <&main_gpio0 35 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&reg_dsi_lvds>;
 	};
 };
