@@ -8,8 +8,21 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/gpio/gpio.h>
+
 / {
 	compatible = "toradex,verdin-imx8mp";
+};
+
+&{/} {
+	reg_dsi_hdmi: regulator-dsi-hdmi {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+		gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
 };
 
 &gpu_2d {
@@ -31,6 +44,7 @@
 };
 
 &hdmi_lontium_lt8912 {
+	vdd-supply = <&reg_dsi_hdmi>;
 	status = "okay";
 
 	ports {
