@@ -70,6 +70,7 @@
 		pinctrl-0 = <&pinctrl_gpio_9_dsi>, <&pinctrl_i2s_2_bclk_touch_reset>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
 		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&reg_dsi_lvds>;
 		status = "okay";
 	};
 };
@@ -82,6 +83,11 @@
 /* Verdin PWM_3_DSI */
 &pwm3 {
 	status = "okay";
+};
+
+&reg_dsi_lvds {
+	/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+	gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;
 };
 
 /* As the following make use of labels only just created above */
