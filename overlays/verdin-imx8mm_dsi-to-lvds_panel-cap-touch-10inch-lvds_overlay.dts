@@ -17,6 +17,7 @@
 #include "display-lt170410_sn65dsi84_overlay.dtsi"
 
 &atmel_mxt_ts {
+	vdd-supply = <&reg_dsi_lvds>;
 	status = "okay";
 };
 
@@ -41,4 +42,9 @@
 /* Verdin PWM_3_DSI */
 &pwm1 {
 	status = "okay";
+};
+
+&reg_dsi_lvds {
+	/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+	gpio = <&gpio5 1 GPIO_ACTIVE_HIGH>;
 };
