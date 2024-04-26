@@ -5,7 +5,19 @@
 
 // Common Code to setup MIPI DSI to SN65DSI84
 
+#include <dt-bindings/gpio/gpio.h>
+
+&{/} {
+	reg_dsi_lvds: regulator-dsi-lvds {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
+};
+
 &lvds_ti_sn65dsi84 {
+	vcc-supply = <&reg_dsi_lvds>;
 	status = "okay";
 
 	ports {
