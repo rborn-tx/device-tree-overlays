@@ -32,6 +32,15 @@
 			};
 		};
 	};
+
+	reg_dsi_hdmi: regulator-dsi-hdmi {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+		gpio = <&main_gpio0 31 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
 };
 
 &dsi_bridge {
@@ -75,6 +84,7 @@
 		/* Verdin GPIO_9_DSI (LT8912 INT, SODIMM 17, unused) */
 		/* Verdin GPIO_10_DSI (SODIMM 21) */
 		reset-gpios = <&main_gpio0 30 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&reg_dsi_hdmi>;
 
 		ports {
 			#address-cells = <1>;
