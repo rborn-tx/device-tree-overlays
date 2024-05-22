@@ -9,7 +9,7 @@
 /plugin/;
 
 /{
-	compatible = "toradex,colibri-imx8";
+	compatible = "toradex,colibri-imx8x";
 };
 
 &cm40_lpuart {
