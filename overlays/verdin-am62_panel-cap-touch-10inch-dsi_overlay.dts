@@ -131,7 +131,7 @@
 		reg = <0x41>;
 		/* Verdin DSI_1_INT# (TOUCH_INT#, SODIMM 17) */
 		interrupt-parent = <&main_gpio1>;
-		interrupts = <49 IRQ_TYPE_EDGE_FALLING>;
+		interrupts = <49 IRQ_TYPE_EDGE_RISING>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_dsi1_int>, <&pinctrl_i2s_2_bclk_gpio>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
