@@ -20,6 +20,7 @@ HOSTCC := gcc $(DTS_INCLUDES)
 PWD := $(shell pwd)
 
 dtb-y += aquila-am69_dsi-to-hdmi_overlay.dtbo
+dtb-y += aquila-am69_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-am62_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62_hmp_overlay.dtbo
