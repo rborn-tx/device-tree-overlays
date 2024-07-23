@@ -21,7 +21,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_pwm3_dsi_gpio>;
 		/* Aquila I2C_3_DSI1 */
-		ddc-i2c-bus = <&pinctrl_main_i2c0>;
+		ddc-i2c-bus = <&main_i2c0>;
 		/* Aquila PWM_3_DSI (AQUILA B46) */
 		hpd-gpios = <&main_gpio0 33 GPIO_ACTIVE_HIGH>;
 		label = "hdmi";
