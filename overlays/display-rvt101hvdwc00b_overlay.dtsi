@@ -19,11 +19,11 @@
 		 * Likely an higher value is needed due to dsi to lvds pipeline.
 		 */
 		panel-timing {
-			clock-frequency = <66300000 69300000 78900000>;
+			clock-frequency = <66300000 71100000 78900000>;
 			de-active = <1>;
 			hactive = <1280 1280 1280>;
 			hback-porch = <64 64 64>;
-			hfront-porch = <16 16 16>;
+			hfront-porch = <36 36 36>;
 			hsync-active = <0>;
 			hsync-len = <24 24 24>;
 			pixelclk-active = <1>;
