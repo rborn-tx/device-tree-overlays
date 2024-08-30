@@ -33,7 +33,7 @@
 	};
 };
 
-&dphy_rx1 {
+&dphy1 {
 	status = "okay";
 };
 
