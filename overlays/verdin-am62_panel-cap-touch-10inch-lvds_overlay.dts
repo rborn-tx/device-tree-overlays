@@ -32,6 +32,8 @@
 
 	panel-lvds-native {
 		compatible = "panel-lvds";
+		#address-cells = <1>;
+		#size-cells = <0>;
 		backlight = <&backlight_lvds_native>;
 		data-mapping = "vesa-24";
 		height-mm = <136>;
@@ -53,9 +55,19 @@
 			vsync-len = <6 9 12>;
 		};
 
-		port {
-			panel_lvds_native_in: endpoint {
-				remote-endpoint = <&oldi_out0>;
+		port@0 {
+			reg = <0>;
+
+			panel_lvds_in: endpoint {
+				remote-endpoint = <&oldi_0_out>;
+			};
+		};
+		/* HACK to make oldi1 happy */
+		port@1 {
+			reg = <1>;
+
+			panel_lvds_in1: endpoint {
+				remote-endpoint = <&oldi_1_out>;
 			};
 		};
 	};
@@ -85,12 +97,19 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	/* VP1: LVDS Output (OLDI TX 0) */
+	/* VP1: Output to OLDI */
 	port@0 {
 		reg = <0>;
+		#address-cells = <1>;
+		#size-cells = <0>;
 
-		oldi_out0: endpoint {
-			remote-endpoint = <&panel_lvds_native_in>;
+		dpi0_out0: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&oldi_0_in>;
+		};
+		dpi0_out1: endpoint@1 {
+			reg = <1>;
+			remote-endpoint = <&oldi_1_in>;
 		};
 	};
 };
@@ -116,5 +135,55 @@
 		interrupts = <37 IRQ_TYPE_EDGE_FALLING>;
 		/* Verdin I2S_2_D_IN as GPIO(SODIMM 48) */
 		reset-gpios = <&main_gpio0 33 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&oldi0 {
+	status = "okay";
+};
+
+&oldi0_ports {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	port@0 {
+		reg = <0>;
+		oldi_0_in: endpoint {
+			remote-endpoint = <&dpi0_out0>;
+		};
+	};
+
+	port@1 {
+		reg = <1>;
+		oldi_0_out: endpoint {
+			remote-endpoint = <&panel_lvds_in>;
+		};
+	};
+};
+
+/*
+ * HACK: With oldi1 disable oldi always returns EAGAIN making the panel not
+ * show anything, so pretend we are in clone mode.
+ */
+&oldi1 {
+	status = "okay";
+};
+
+&oldi1_ports {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	port@0 {
+		reg = <0>;
+		oldi_1_in: endpoint {
+			remote-endpoint = <&dpi0_out1>;
+		};
+	};
+
+	port@1 {
+		reg = <1>;
+		oldi_1_out: endpoint {
+			remote-endpoint = <&panel_lvds_in1>;
+		};
 	};
 };
