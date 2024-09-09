@@ -4,6 +4,22 @@
  */
 
 // Enable the parallel RGB interface on the Colibri iMX8X.
+&{/} {
+	panel_dpi: panel-dpi {
+		status = "okay";
+		compatible = "panel-dpi";
+		backlight = <&backlight>;
+		data-mapping = "bgr666";
+		power-supply = <&reg_module_3v3>;
+
+		port {
+			lcd_panel_in: endpoint {
+				remote-endpoint = <&adma_lcdif_out>;
+			};
+		};
+	};
+};
+
 &adma_lcdif {
 	status = "okay";
 	#address-cells = <1>;
@@ -28,15 +44,4 @@
 
 &backlight {
 	status = "okay";
-};
-
-&panel_dpi {
-	status = "okay";
-
-	data-mapping = "bgr666";
-	port {
-		lcd_panel_in: endpoint {
-			remote-endpoint = <&adma_lcdif_out>;
-		};
-	};
 };
