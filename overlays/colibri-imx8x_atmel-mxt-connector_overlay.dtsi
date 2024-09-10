@@ -6,10 +6,22 @@
 // Atmel MXT capacitive touch controller for the 7" and 10.1" displays
 // orderable at Toradex. Compatible with a Capacitive Touch Connector.
 
-&atmel_mxt_ts {
-	status = "okay";
-};
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
 
 &i2c1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
+
+	atmel_mxt_ts: touchscreen@4a {
+		compatible = "atmel,maxtouch";
+		reg = <0x4a>;
+		interrupt-parent = <&lsio_gpio3>;
+		interrupts = <20 IRQ_TYPE_EDGE_FALLING>;                /* SODIMM 107 */
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_atmel_conn>;
+		reset-gpios = <&lsio_gpio3 24 GPIO_ACTIVE_LOW>;         /* SODIMM 106 */
+		status = "okay";
+	};
 };

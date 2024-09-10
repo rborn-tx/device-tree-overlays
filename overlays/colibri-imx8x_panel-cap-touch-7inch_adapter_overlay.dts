@@ -7,9 +7,6 @@
 // connected capacitive touch 7" display, touch connected with
 // a separate adapter pcb.
 
-#include <dt-bindings/gpio/gpio.h>
-#include <dt-bindings/interrupt-controller/irq.h>
-
 /dts-v1/;
 /plugin/;
 
