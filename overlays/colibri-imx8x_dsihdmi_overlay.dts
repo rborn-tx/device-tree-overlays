@@ -5,18 +5,88 @@
 
 // Enable the dsi to hdmi adapter orderable at Toradex for Colibri iMX8X
 
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
 /dts-v1/;
 /plugin/;
 / {
 	compatible = "toradex,colibri-imx8x";
 };
 
-&hdmi_connector {
-	status = "okay";
+&{/} {
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		ddc-i2c-bus = <&i2c_sw0>;
+		hpd-gpios = <&lsio_gpio1 31 GPIO_ACTIVE_HIGH>;
+		label = "hdmi";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_gpio_hpd>;
+		type = "a";
+
+		port {
+			hdmi_connector_in: endpoint {
+				remote-endpoint = <&lt8912_out>;
+			};
+		};
+	};
 };
 
 &i2c0_mipi_lvds0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
 	status = "okay";
+
+	/* DSI to HDMI Adapter V1.1A */
+	i2c-mux@70 {
+		compatible = "nxp,pca9540";
+		reg = <0x70>;
+		i2c-mux-idle-disconnect;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		/* DDC/EDID */
+		i2c_sw0: i2c-sw@0 {
+			reg = <0>;
+		};
+
+		/* DSI-HDMI converter */
+		i2c-sw@1 {
+			reg = <1>;
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			lt8912_hdmi: hdmi-bridge@48 {
+				compatible = "lontium,lt8912b";
+				reg = <0x48>;
+
+				ports {
+					#address-cells = <1>;
+					#size-cells = <0>;
+
+					port@0 {
+						reg = <0>;
+
+						lt8912_in: endpoint {
+							data-lanes = <1 2 3 4>;
+							remote-endpoint = <&mipi0_dsi_host_out>;
+						};
+					};
+
+					port@1 {
+						reg = <1>;
+
+						lt8912_out: endpoint {
+							remote-endpoint = <&hdmi_connector_in>;
+						};
+					};
+				};
+			};
+		};
+	};
 };
 
 &lt8912_hdmi {
@@ -29,8 +99,17 @@
 
 &mipi0_dsi_host {
 	status = "okay";
-};
 
-&pca9540_switch {
-	status = "okay";
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@1 {
+			reg = <1>;
+
+			mipi0_dsi_host_out: endpoint {
+				remote-endpoint = <&lt8912_in>;
+			};
+		};
+	};
 };
