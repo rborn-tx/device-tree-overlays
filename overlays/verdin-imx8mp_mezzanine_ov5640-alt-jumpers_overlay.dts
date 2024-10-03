@@ -19,6 +19,17 @@
 	compatible = "toradex,verdin-imx8mp";
 };
 
+&{/} {
+	regulator_camera_mezzanine: regulator-camera-mezzanine {
+		compatible = "regulator-fixed";
+		/* Verdin GPIO_4 - Mezannine Camera Connector 24 */
+		gpio = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
+};
+
 &cameradev {
 	status = "okay";
 };
@@ -33,22 +44,22 @@
 		assigned-clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
 		assigned-clock-parents = <&clk IMX8MP_CLK_24M>;
 		assigned-clock-rates = <24000000>;
-		AVDD-supply = <&reg_3p3v>;
+		AVDD-supply = <&regulator_camera_mezzanine>;
 		compatible = "ovti,ov5640";
 		clock-names = "xclk";
 		clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
 		csi_id = <1>;
-		DOVDD-supply = <&reg_3p3v>;
-		DVDD-supply = <&reg_3p3v>;
+		DOVDD-supply = <&regulator_camera_mezzanine>;
+		DVDD-supply = <&regulator_camera_mezzanine>;
 		mclk = <24000000>;
 		mclk_source = <0>;
 		mipi_csi;
 		pinctrl-names = "default";
-		/* Verdin GPIO2 (JP6 1-2) */
+		/* Verdin GPIO2 (JP6 1-2) - Mezannine Camera Connector 22 */
 		powerdown-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
-		PVDD-supply = <&reg_3p3v>;
+		PVDD-supply = <&regulator_camera_mezzanine>;
 		reg = <0x3c>;
-		/* Verdin GPIO1 (JP5 1-2) */
+		/* Verdin GPIO1 (JP5 1-2) - Mezannine Camera Connector 11 */
 		reset-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
 		status = "okay";
 

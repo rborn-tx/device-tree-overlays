@@ -15,6 +15,17 @@
 	compatible = "toradex,verdin-imx8mp";
 };
 
+&{/} {
+	regulator_camera: regulator-camera {
+		compatible = "regulator-fixed";
+		/* Verdin GPIO_8_CSI - Camera Connector 24 */
+		gpio = <&gpio4 1 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
+};
+
 &cameradev {
 	status = "okay";
 };
@@ -29,23 +40,23 @@
 		assigned-clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
 		assigned-clock-parents = <&clk IMX8MP_CLK_24M>;
 		assigned-clock-rates = <24000000>;
-		AVDD-supply = <&reg_3p3v>;
+		AVDD-supply = <&regulator_camera>;
 		compatible = "ovti,ov5640";
 		clock-names = "xclk";
 		clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
 		csi_id = <0>;
-		DOVDD-supply = <&reg_3p3v>;
-		DVDD-supply = <&reg_3p3v>;
+		DOVDD-supply = <&regulator_camera>;
+		DVDD-supply = <&regulator_camera>;
 		mclk = <24000000>;
 		mclk_source = <0>;
 		mipi_csi;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
-		/* Verdin GPIO6 */
+		/* Verdin GPIO6 - Camera Connector 22 */
 		powerdown-gpios = <&gpio1 8 GPIO_ACTIVE_HIGH>;
-		PVDD-supply = <&reg_3p3v>;
+		PVDD-supply = <&regulator_camera>;
 		reg = <0x3c>;
-		/* Verdin GPIO5 */
+		/* Verdin GPIO5 - Camera Connector 11 */
 		reset-gpios = <&gpio1 7 GPIO_ACTIVE_LOW>;
 		status = "okay";
 
