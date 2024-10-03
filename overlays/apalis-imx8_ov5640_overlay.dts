@@ -15,6 +15,17 @@
 	compatible = "toradex,apalis-imx8", "toradex,apalis-imx8-v1.1";
 };
 
+&{/} {
+	regulator_camera_csi_1: regulator-camera-csi-1 {
+		compatible = "regulator-fixed";
+		/* Apalis GPIO4 - Camera Connector 24 */
+		gpio = <&lsio_gpio0 13 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
+};
+
 /* Apalis I2C3 (CAM) */
 &i2c3 {
 	#address-cells = <1>;
@@ -31,12 +42,14 @@
 		mipi_csi;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio1>, <&pinctrl_gpio2>;
-		powerdown-gpios = <&lsio_gpio0 9 GPIO_ACTIVE_HIGH>;	/* Apalis GPIO2 */
+		/* Apalis GPIO2 - Camera Connector 22 */
+		powerdown-gpios = <&lsio_gpio0 9 GPIO_ACTIVE_HIGH>;
 		reg = <0x3c>;
-		reset-gpios = <&lsio_gpio0 8 GPIO_ACTIVE_LOW>;		/* Apalis GPIO1 */
-		AVDD-supply = <&reg_module_3v3>;
-		DOVDD-supply = <&reg_module_3v3>;
-		DVDD-supply = <&reg_module_3v3>;
+		/* Apalis GPIO1 - Camera Connector 11 */
+		reset-gpios = <&lsio_gpio0 8 GPIO_ACTIVE_LOW>;
+		AVDD-supply = <&regulator_camera_csi_1>;
+		DOVDD-supply = <&regulator_camera_csi_1>;
+		DVDD-supply = <&regulator_camera_csi_1>;
 		status = "okay";
 
 		port {
