@@ -20,6 +20,17 @@
 		#clock-cells = <0>;
 		clock-frequency = <24000000>;
 	};
+
+	regulator_camera_csi_2: regulator-camera-csi-2 {
+		compatible = "regulator-fixed";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_gpio_16_csi_2>;
+		/* Aquila GPIO_12_CSI_2 - Camera Connector 24 */
+		gpio = <&wkup_gpio0 39 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
 };
 
 &csi1_port0 {
@@ -50,9 +61,12 @@
 		pinctrl-0 = <&pinctrl_gpio_13_csi_2>, <&pinctrl_gpio_14_csi_2>;
 		clocks = <&clk_csi2_ov5640>;
 		clock-names = "xclk";
-		/* Aquila GPIO_14_CSI_2 */
+		AVDD-supply = <&regulator_camera_csi_2>;
+		DVDD-supply = <&regulator_camera_csi_2>;
+		DOVDD-supply = <&regulator_camera_csi_2>;
+		/* Aquila GPIO_10_CSI_2 - Camera Connector 22 */
 		powerdown-gpios = <&wkup_gpio0 33 GPIO_ACTIVE_HIGH>;
-		/* Aquila GPIO_13_CSI_2 */
+		/* Aquila GPIO_09_CSI_2 - Camera Connector 11 */
 		reset-gpios = <&wkup_gpio0 32 GPIO_ACTIVE_LOW>;
 
 		port {
