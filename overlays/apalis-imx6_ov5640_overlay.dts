@@ -8,10 +8,22 @@
 /dts-v1/;
 /plugin/;
 
+#include <dt-bindings/gpio/gpio.h>
 #include <imx6q-pinfunc.h>
 
 / {
 	compatible = "toradex,apalis_imx6q";
+};
+
+&{/} {
+	regulator_camera: regulator-camera {
+		compatible = "regulator-fixed";
+		/* Apalis GPIO4 - CSI Camera Connector 24 */
+		gpio = <&gpio2 7 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
 };
 
 &i2c3 {
@@ -20,6 +32,9 @@
 
 &ov5640_csi_cam {
 	clocks = <&clk_ov5640_osc>;
+	AVDD-supply = <&regulator_camera>;
+	DOVDD-supply = <&regulator_camera>;
+	DVDD-supply = <&regulator_camera>;
 	status = "okay";
 };
 
