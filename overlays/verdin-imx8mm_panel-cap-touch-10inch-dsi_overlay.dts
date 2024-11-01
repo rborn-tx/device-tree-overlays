@@ -92,3 +92,8 @@
 		};
 	};
 };
+
+/* Verdin PWM_3_DSI */
+&pwm1 {
+	status = "okay";
+};

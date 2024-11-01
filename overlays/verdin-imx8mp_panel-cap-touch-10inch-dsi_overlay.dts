@@ -105,3 +105,8 @@
 &ml_vipsi {
 	status = "okay";
 };
+
+/* Verdin PWM_3_DSI */
+&pwm3 {
+	status = "okay";
+};
