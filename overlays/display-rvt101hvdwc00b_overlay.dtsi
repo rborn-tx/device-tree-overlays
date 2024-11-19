@@ -12,6 +12,7 @@
 		data-mapping = "vesa-24";
 		height-mm = <136>;
 		width-mm = <217>;
+		status = "okay";
 
 		/*
 		 * These timings are hand-optimized and more stable then teorethical
