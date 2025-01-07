@@ -44,7 +44,7 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 
-	m7_reserved: m7@0x80000000 {
+	m7_reserved: m7@80000000 {
 		no-map;
 		reg = <0 0x80000000 0 0x1000000>;
 	};
@@ -65,7 +65,7 @@
 		reg = <0 0x55400000 0 0x100000>;
 	};
 
-	rsc_table: rsc_table@550ff000 {
+	rsc_table: rsc-table@550ff000 {
 		no-map;
 		reg = <0 0x550ff000 0 0x1000>;
 	};
