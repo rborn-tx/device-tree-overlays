@@ -3,7 +3,7 @@
  * Copyright 2020-2022 Toradex
  */
 
-// Verdin DSI to HDMI Adapter orderable at Toradex.
+// Verdin DSI to HDMI Adapter.
 
 /dts-v1/;
 /plugin/;

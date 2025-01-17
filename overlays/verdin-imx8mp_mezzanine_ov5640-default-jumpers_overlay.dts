@@ -3,8 +3,8 @@
  * Copyright 2021 Toradex
  */
 
-// Verdin iMX8M Plus Mezzanine orderable at Toradex.
-// CSI Camera Module 5MP OV5640 previously orderable at Toradex.
+// Verdin iMX8M Plus Mezzanine.
+// CSI Camera Module 5MP OV5640.
 
 // Note: Uses the same GPIOs as the first camera interface CSI_1
 //       and the same I2C bus as used for DSI display adapters!

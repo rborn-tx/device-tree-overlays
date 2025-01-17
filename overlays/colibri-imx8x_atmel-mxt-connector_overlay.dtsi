@@ -4,7 +4,7 @@
  */
 
 // Atmel MXT capacitive touch controller for the 7" and 10.1" displays
-// orderable at Toradex. Compatible with a Capacitive Touch Connector.
+// Compatible with a Capacitive Touch Connector.
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/irq.h>

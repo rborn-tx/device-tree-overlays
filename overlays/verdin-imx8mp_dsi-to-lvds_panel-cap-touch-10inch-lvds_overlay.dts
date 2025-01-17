@@ -3,7 +3,7 @@
  * Copyright 2020-2022 Toradex
  */
 
-// Verdin DSI to LVDS Adapter orderable at Toradex.
+// Verdin DSI to LVDS Adapter.
 
 /dts-v1/;
 /plugin/;

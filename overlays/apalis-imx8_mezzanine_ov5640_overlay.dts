@@ -3,7 +3,7 @@
  * Copyright 2020-2021 Toradex
  */
 
-// CSI Camera Module 5MP OV5640 previously orderable at Toradex.
+// CSI Camera Module 5MP OV5640.
 // Connected on the Apalis iMX8 Mezzanine X4
 
 /dts-v1/;

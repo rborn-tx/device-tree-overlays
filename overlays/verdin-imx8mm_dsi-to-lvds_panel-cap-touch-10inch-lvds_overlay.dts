@@ -4,7 +4,7 @@
  */
 
 // Verdin DSI to LVDS Adapter with plugged in
-// Capacitive Touch Display 10.1" LVDS orderable at Toradex.
+// Capacitive Touch Display 10.1" LVDS.
 
 /dts-v1/;
 /plugin/;
