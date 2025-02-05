@@ -50,6 +50,7 @@ dtb-y += toradex-smarc-imx8mp_spi1-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi1-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx95_csi0-ov5640_overlay.dtbo
 dtb-y += toradex-smarc-imx95_csi1-ov5640_overlay.dtbo
+dtb-y += toradex-smarc-imx95_dsi-to-hdmi_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi0-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi0-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi1-cs0_spidev_overlay.dtbo
