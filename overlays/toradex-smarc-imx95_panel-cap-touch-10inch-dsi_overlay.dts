@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * Capacitive Touch Display 10.1" DSI.
+ *
+ * https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-dsi
+ * https://www.toradex.com/accessories/capacitive-touch-display-10.1-inch-dsi
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pwm/pwm.h>
+#include "display-rvt101hvdwc00b_overlay.dtsi"
+
+/ {
+	compatible = "toradex,toradex-smarc-imx95";
+};
+
+&{/} {
+	backlight_lcd1: backlight-lcd1 {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* SMARC LCD1_BKLT_PWM */
+		pwms = <&tpm4 2 6666667 PWM_POLARITY_INVERTED>;
+	};
+};
+
+&dsi0_out {
+	attach-bridge;
+	remote-endpoint = <&bridge_dsi_in>;
+};
+
+/* I2C on DSI Connector Pins 52/54 */
+&i2c_dsi_1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	bridge@2c {
+		compatible = "ti,sn65dsi83";
+		reg = <0x2c>;
+		/* SMARC LCD1_BKLT_EN */
+		enable-gpios = <&som_gpio_expander_1 5 GPIO_ACTIVE_HIGH>;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				bridge_dsi_in: endpoint {
+					data-lanes = <1 2 3 4>;
+					remote-endpoint = <&dsi0_out>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+
+				bridge_lvds_out: endpoint {
+					remote-endpoint = <&panel_rvt101hvdwc00b_in>;
+				};
+			};
+		};
+	};
+
+	touch@41 {
+		compatible = "ilitek,ili2132";
+		reg = <0x41>;
+		/* SMARC GPIO8 */
+		interrupt-parent = <&gpio5>;
+		interrupts = <10 IRQ_TYPE_EDGE_RISING>;
+	};
+};
+
+&panel_rvt101hvdwc00b {
+	backlight = <&backlight_lcd1>;
+};
+
+&panel_rvt101hvdwc00b_in {
+	remote-endpoint = <&bridge_lvds_out>;
+};
+
+/* SMARC DP0 - Uses the DSI to DP converter */
+&som_dsi2dp_bridge {
+	status = "disabled";
+};
+
+/* SMARC LCD1_BKLT_PWM */
+&tpm4 {
+	status = "okay";
+};
