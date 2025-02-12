@@ -6,9 +6,8 @@
 // RVT101HVDWC00-B DSI display (10 inch) with a resolution of 1280x800 pixel.
 
 &{/} {
-	panel-lvds {
+	panel_rvt101hvdwc00b: panel-rvt101hvdwc00b {
 		compatible = "panel-lvds";
-		backlight = <&backlight>;
 		data-mapping = "vesa-24";
 		height-mm = <136>;
 		width-mm = <217>;
@@ -36,7 +35,7 @@
 		};
 
 		port {
-			panel_in_lvds_riv: endpoint {
+			panel_lvds_rvt101hvdwc00b_in: endpoint {
 				remote-endpoint = <&lvds_out_panel_riv>;
 			};
 		};

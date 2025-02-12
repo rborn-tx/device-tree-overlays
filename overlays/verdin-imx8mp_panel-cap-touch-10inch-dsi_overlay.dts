@@ -16,9 +16,19 @@
 #include <dt-bindings/gpio/gpio.h>
 #include "display-rvt101hvdwc00b_overlay.dtsi"
 
-&backlight {
-	pwms = <&pwm3 0 6666667 0>;
-	status = "okay";
+&{/} {
+	backlight_verdin_dsi: backlight-verdin-dsi {
+		compatible = "pwm-backlight";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* Verdin I2S_2_D_OUT */
+		enable-gpios = <&gpio5 1 GPIO_ACTIVE_HIGH>;
+		/* Verdin PWM_3_DSI */
+		pwms = <&pwm3 0 6666667 0>;
+		power-supply = <&reg_3p3v>;
+	};
 };
 
 &gpu_2d {
@@ -61,7 +71,7 @@
 				reg = <2>;
 
 				lvds_out_panel_riv: endpoint {
-					remote-endpoint = <&panel_in_lvds_riv>;
+					remote-endpoint = <&panel_rvt101hvdwc00b_in>;
 				};
 			};
 		};
@@ -104,6 +114,10 @@
 
 &ml_vipsi {
 	status = "okay";
+};
+
+&panel_rvt101hvdwc00b {
+	backlight = <&backlight_verdin_dsi>;
 };
 
 /* Verdin PWM_3_DSI */
