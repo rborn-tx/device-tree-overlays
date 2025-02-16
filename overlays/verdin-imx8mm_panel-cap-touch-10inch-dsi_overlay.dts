@@ -17,7 +17,7 @@
 #include "display-rvt101hvdwc00b_overlay.dtsi"
 
 &{/} {
-	backlight_verdin_dsi: backlight_verdin_dsi {
+	backlight_verdin_dsi: backlight-verdin-dsi {
 		compatible = "pwm-backlight";
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
@@ -27,7 +27,6 @@
 		enable-gpios = <&gpio3 24 GPIO_ACTIVE_HIGH>;
 		/* Verdin PWM_3_DSI */
 		pwms = <&pwm1 0 6666667 0>;
-		power-supply = <&reg_3p3v>;
 	};
 };
 
