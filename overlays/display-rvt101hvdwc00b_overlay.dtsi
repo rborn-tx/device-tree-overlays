@@ -35,7 +35,7 @@
 		};
 
 		port {
-			panel_lvds_rvt101hvdwc00b_in: endpoint {
+			panel_rvt101hvdwc00b_in: endpoint {
 				remote-endpoint = <&lvds_out_panel_riv>;
 			};
 		};
