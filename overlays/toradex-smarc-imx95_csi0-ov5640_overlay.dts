@@ -87,8 +87,6 @@
 	camera@3c {
 		compatible = "ovti,ov5640";
 		reg = <0x3c>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio2>;
 		clocks = <&clk_csi_0_ov5640>;
 		clock-names = "xclk";
 		/* SMARC GPIO2 as CAM0_RST# - Camera Connector 11 */

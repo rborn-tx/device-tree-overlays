@@ -100,8 +100,6 @@
 	touch@4a {
 		compatible = "atmel,maxtouch";
 		reg = <0x4a>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio6>, <&pinctrl_gpio9>;
 		/* SMARC GPIO6 */
 		interrupt-parent = <&gpio5>;
 		interrupts = <3 IRQ_TYPE_EDGE_FALLING>;
