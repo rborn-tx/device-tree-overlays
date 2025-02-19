@@ -84,7 +84,7 @@
 	status = "okay";
 };
 
-lvds_dsi_mux_hog {
+&lvds_dsi_mux_hog {
 	/* LVDS_DSI_SEL as LVDS */
 	output-high;
 };
@@ -92,4 +92,4 @@ lvds_dsi_mux_hog {
 /* SMARC LCD0_BKLT_PWM */
 &pwm2 {
 	status = "okay";
-}
+};
