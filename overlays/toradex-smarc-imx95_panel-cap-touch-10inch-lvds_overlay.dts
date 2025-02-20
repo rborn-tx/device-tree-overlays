@@ -103,8 +103,8 @@
 		/* SMARC GPIO6 */
 		interrupt-parent = <&gpio5>;
 		interrupts = <3 IRQ_TYPE_EDGE_FALLING>;
-		/* SMARC GPIO9 */
-		reset-gpios = <&gpio5 8 GPIO_ACTIVE_LOW>;
+		/* SMARC GPIO4 */
+		reset-gpios = <&gpio5 12 GPIO_ACTIVE_LOW>;
 	};
 };
 
