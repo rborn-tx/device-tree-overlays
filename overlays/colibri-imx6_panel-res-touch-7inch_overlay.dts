@@ -17,5 +17,4 @@
 };
 
 #include "colibri-imx6_parallel-rgb_overlay.dtsi"
-#include "colibri-imx6_stmpe-ts_overlay.dtsi"
 #include "display-lt161010_overlay.dtsi"
