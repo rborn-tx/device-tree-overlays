@@ -40,6 +40,7 @@ dtb-y += verdin-am62p_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-am62p_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62p_mezzanine_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62p_mezzanine_panel-lvds-dual-channel-1080p_overlay.dtbo
+dtb-y += verdin-am62p_ov5640_overlay.dtbo
 dtb-y += verdin-am62p_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += verdin-am62p_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62p_spidev_overlay.dtbo
