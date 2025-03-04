@@ -14,11 +14,18 @@
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/gpio/gpio.h>
-#include "display-rvt101hvdwc00b_overlay.dtsi"
 
-&backlight {
-	pwms = <&pwm1 0 6666667 0>;
-	status = "okay";
+#include "display-rvt101hvdwc00b_overlay.dtsi"
+#include "verdin-imx8mm_backlight-dsi_overlay.dtsi"
+
+&panel_rvt101hvdwc00 {
+	backlight = <&backlight_verdin_dsi>;
+
+	port {
+		panel_in_rvt101hvdwc00: endpoint {
+			remote-endpoint = <&dsi_lvds_bridge_out>;
+		};
+	};
 };
 
 /* Verdin I2C_2_DSI */
@@ -35,6 +42,7 @@
 		enable-gpios = <&gpio3 3 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio_10_dsi>;
+		status = "okay";
 
 		ports {
 			#address-cells = <1>;
@@ -43,7 +51,7 @@
 			port@0 {
 				reg = <0>;
 
-				dsi_riv_in: endpoint {
+				dsi_lvds_bridge_in: endpoint {
 					data-lanes = <1 2 3 4>;
 					remote-endpoint = <&mipi_dsi_bridge1_out>;
 				};
@@ -52,8 +60,8 @@
 			port@2 {
 				reg = <2>;
 
-				lvds_out_panel_riv: endpoint {
-					remote-endpoint = <&panel_in_lvds_riv>;
+				dsi_lvds_bridge_out: endpoint {
+					remote-endpoint = <&panel_in_rvt101hvdwc00>;
 				};
 			};
 		};
@@ -69,6 +77,7 @@
 		pinctrl-0 = <&pinctrl_gpio_9_dsi>, <&pinctrl_i2s_2_bclk_touch_reset>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
 		reset-gpios = <&gpio3 23 GPIO_ACTIVE_LOW>;
+		status = "okay";
 	};
 };
 
@@ -89,7 +98,7 @@
 
 			mipi_dsi_bridge1_out: endpoint {
 				attach-bridge;
-				remote-endpoint = <&dsi_riv_in>;
+				remote-endpoint = <&dsi_lvds_bridge_in>;
 			};
 		};
 	};
