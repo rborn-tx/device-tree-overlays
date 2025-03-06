@@ -86,6 +86,10 @@
 	status = "okay";
 };
 
+&ldb1_phy {
+	status = "okay";
+};
+
 /* SMARC LCD0_BKLT_PWM */
 &tpm3 {
 	status = "okay";
