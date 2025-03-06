@@ -73,8 +73,6 @@
 	channel@0 {
 		#address-cells = <1>;
 		#size-cells = <0>;
-		fsl,data-mapping = "spwg";
-		fsl,data-width = <24>;
 		status = "okay";
 
 		port@1 {
