@@ -70,7 +70,7 @@
 	assigned-clock-rates = <2986200000>, <497700000>;
 	status = "okay";
 
-	lvds-channel@0 {
+	channel@0 {
 		#address-cells = <1>;
 		#size-cells = <0>;
 		fsl,data-mapping = "spwg";
