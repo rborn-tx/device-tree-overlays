@@ -76,8 +76,8 @@
 	#size-cells = <0>;
 	assigned-clocks = <&scmi_clk IMX95_CLK_LDBPLL_VCO>,
 			  <&scmi_clk IMX95_CLK_LDBPLL>;
-	assigned-clock-rates = <2986200000>, <497700000>;
-	fsl,dual-channel;
+	/* 3*7*pixelclk and 7*pixelclk */
+	assigned-clock-rates = <2908500000>, <969500000>;
 	status = "okay";
 
 	channel@0 {
