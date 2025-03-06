@@ -48,9 +48,24 @@
 			vsync-len = <5>;
 		};
 
-		port {
-			panel_lvds0_lvds1_in: endpoint {
-				remote-endpoint = <&lvds0_lvds1_out>;
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				dual-lvds-odd-pixels;
+				panel_in_odd: endpoint {
+					remote-endpoint = <&lvds_out_panel_odd>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				dual-lvds-even-pixels;
+				panel_in_even: endpoint {
+					remote-endpoint = <&lvds_out_panel_even>;
+				};
 			};
 		};
 	};
@@ -75,8 +90,22 @@
 		port@1 {
 			reg = <1>;
 
-			lvds0_lvds1_out: endpoint {
-				remote-endpoint = <&panel_lvds0_lvds1_in>;
+			lvds_out_panel_odd: endpoint {
+				remote-endpoint = <&panel_in_odd>;
+			};
+		};
+	};
+
+	channel@1 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "okay";
+
+		port@1 {
+			reg = <1>;
+
+			lvds_out_panel_even: endpoint {
+				remote-endpoint = <&panel_in_even>;
 			};
 		};
 	};
