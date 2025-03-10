@@ -44,18 +44,8 @@
 			vsync-len = <6 9 12>;
 		};
 
-		/*
-		* Note that the OLDI TX 0 transmits the odd set of pixels
-		* while the OLDI TX 1 transmits the even set. This is a
-		* fixed configuration in the IP integration and is not
-		* changeable. The properties, "dual-lvds-odd-pixels" and
-		* "dual-lvds-even-pixels" have been used to merely
-		* identify if a Dual Link configuration is required.
-		* Swapping them will cause an error in the dss oldi driver.
-		*/
 		port@0 {
 			reg = <0>;
-			dual-lvds-odd-pixels;
 
 			panel_lvds_in0: endpoint {
 				remote-endpoint = <&oldi0_dss0_out>;
@@ -65,7 +55,6 @@
 		/* HACK to make oldi1 happy */
 		port@1 {
 			reg = <1>;
-			dual-lvds-even-pixels;
 
 			panel_lvds_in1: endpoint {
 				remote-endpoint = <&oldi1_dss0_out>;
