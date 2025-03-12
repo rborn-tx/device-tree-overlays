@@ -13,6 +13,5 @@
         compatible = "toradex,apalis_imx6q";
 };
 
-#include "apalis-imx6_stmpe-ts_overlay.dtsi"
 #include "apalis-imx6_parallel-rgb_overlay.dtsi"
 #include "display-edt5.7_overlay.dtsi"
