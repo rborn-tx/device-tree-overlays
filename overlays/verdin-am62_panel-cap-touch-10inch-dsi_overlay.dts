@@ -39,7 +39,7 @@
 		width-mm = <217>;
 
 		panel-timing {
-			clock-frequency = <68900000 71100000 73400000>;
+			clock-frequency = <68900000 72400000 73400000>;
 			de-active = <1>;
 			hactive = <1280 1280 1280>;
 			hback-porch = <88 88 88>;
