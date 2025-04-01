@@ -20,6 +20,12 @@
 };
 
 &{/} {
+	clk_camera_mezzanine_csi: camera-mezzanine-csi-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+	};
+
 	regulator_camera_mezzanine: regulator-camera-mezzanine {
 		compatible = "regulator-fixed";
 		/* Verdin GPIO_4 - Mezannine Camera Connector 24 */
@@ -43,10 +49,7 @@
 	camera@3c {
 		compatible = "ovti,ov5640";
 		reg = <0x3c>;
-		assigned-clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
-		assigned-clock-parents = <&clk IMX8MP_CLK_24M>;
-		assigned-clock-rates = <24000000>;
-		clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
+		clocks = <&clk_camera_mezzanine_csi>;
 		clock-names = "xclk";
 		AVDD-supply = <&regulator_camera_mezzanine>;
 		DVDD-supply = <&regulator_camera_mezzanine>;
