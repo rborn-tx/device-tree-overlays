@@ -16,6 +16,12 @@
 };
 
 &{/} {
+	clk_camera_csi_3: camera-csi-3-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+	};
+
 	regulator_camera_csi_3: regulator-camera-csi-3 {
 		compatible = "regulator-fixed";
 		/* Apalis GPIO7 - Camera Connector 24 */
@@ -34,7 +40,7 @@
 
 	ov5640_mipi@3c {
 		compatible = "ovti,ov5640";
-		clocks = <&xtal24m>;
+		clocks = <&clk_camera_csi_3>;
 		clock-names = "xclk";
 		csi_id = <0>;
 		mclk = <24000000>;
