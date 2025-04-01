@@ -40,28 +40,22 @@
 	#size-cells = <0>;
 	status = "okay";
 
-	ov5640_mipi@3c {
+	camera@3c {
+		compatible = "ovti,ov5640";
+		reg = <0x3c>;
 		assigned-clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
 		assigned-clock-parents = <&clk IMX8MP_CLK_24M>;
 		assigned-clock-rates = <24000000>;
-		AVDD-supply = <&regulator_camera_mezzanine>;
-		compatible = "ovti,ov5640";
-		clock-names = "xclk";
 		clocks = <&clk IMX8MP_CLK_IPP_DO_CLKO2>;
-		csi_id = <1>;
-		DOVDD-supply = <&regulator_camera_mezzanine>;
+		clock-names = "xclk";
+		AVDD-supply = <&regulator_camera_mezzanine>;
 		DVDD-supply = <&regulator_camera_mezzanine>;
-		mclk = <24000000>;
-		mclk_source = <0>;
-		mipi_csi;
-		pinctrl-names = "default";
+		DOVDD-supply = <&regulator_camera_mezzanine>;
+		PVDD-supply = <&regulator_camera_mezzanine>;
 		/* Verdin GPIO2 (JP6 1-2) - Mezannine Camera Connector 22 */
 		powerdown-gpios = <&gpio1 1 GPIO_ACTIVE_HIGH>;
-		PVDD-supply = <&regulator_camera_mezzanine>;
-		reg = <0x3c>;
 		/* Verdin GPIO1 (JP5 1-2) - Mezannine Camera Connector 11 */
 		reset-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
-		status = "okay";
 
 		port {
 			ov5640_mipi_1_ep: endpoint {
