@@ -57,6 +57,7 @@ dtb-y += colibri-imx7_vga-640x480_overlay.dtbo
 dtb-y += verdin-am62_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-am62_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62_nau8822-btl_overlay.dtbo
+dtb-y += verdin-am62_ov5640-27mhz_overlay.dtbo
 dtb-y += verdin-am62_ov5640_overlay.dtbo
 dtb-y += verdin-am62_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += verdin-am62_panel-cap-touch-10inch-dsi_overlay.dtbo
