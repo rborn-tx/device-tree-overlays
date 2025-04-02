@@ -14,6 +14,12 @@
 };
 
 &{/} {
+	clk_camera_verdin_csi: camera-verdin-csi-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+	};
+
 	regulator_camera: regulator-camera {
 		compatible = "regulator-fixed";
 		/* Verdin GPIO_8_CSI - Camera Connector 24 */
@@ -39,10 +45,7 @@
 		reg = <0x3c>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio5>, <&pinctrl_gpio6>;
-		assigned-clocks = <&clk IMX8MM_CLK_CLKO1>;
-		assigned-clock-parents = <&clk IMX8MM_CLK_24M>;
-		assigned-clock-rates = <24000000>;
-		clocks = <&clk IMX8MM_CLK_CLKO1>;
+		clocks = <&clk_camera_verdin_csi>;
 		clock-names = "xclk";
 		AVDD-supply = <&regulator_camera>;
 		DOVDD-supply = <&regulator_camera>;
