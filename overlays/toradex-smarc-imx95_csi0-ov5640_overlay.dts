@@ -62,6 +62,10 @@
 	};
 };
 
+&dp0_connector {
+	status = "disabled";
+};
+
 &isi {
 	status = "okay";
 
@@ -137,6 +141,14 @@
 	};
 };
 
+&mipi_dsi {
+	status = "disabled";
+};
+
 &mipi_dsi_intf {
 	status = "okay";
+};
+
+&som_dsi2dp_bridge {
+	status = "disabled";
 };
