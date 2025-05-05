@@ -20,8 +20,8 @@
 		compatible = "hdmi-connector";
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_pwm3_dsi_gpio>;
-		/* Aquila I2C_3_DSI1 */
-		ddc-i2c-bus = <&main_i2c0>;
+		/* I2C on DSI Connector Pin #52 and #54 */
+		ddc-i2c-bus = <&i2c_dsi_1>;
 		/* Aquila PWM_3_DSI (AQUILA B46) */
 		hpd-gpios = <&main_gpio0 33 GPIO_ACTIVE_HIGH>;
 		label = "hdmi";
@@ -83,8 +83,8 @@
 	status = "disabled";
 };
 
-/* Aquila I2C_3_DSI1 */
-&main_i2c0 {
+/* I2C on DSI Connector Pin #4 and #6 */
+&i2c_dsi_0 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";

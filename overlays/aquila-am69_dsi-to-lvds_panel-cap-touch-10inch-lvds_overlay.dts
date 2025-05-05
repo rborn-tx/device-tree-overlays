@@ -107,8 +107,8 @@
 	status = "okay";
 };
 
-/* Aquila I2C_3_DSI1 */
-&main_i2c0 {
+/* I2C on DSI Connector Pin #4 and #6 */
+&i2c_dsi_0 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
