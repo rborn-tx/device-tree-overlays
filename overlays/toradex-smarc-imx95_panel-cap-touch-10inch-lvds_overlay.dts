@@ -106,6 +106,17 @@
 	};
 };
 
+&pixel_interleaver {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	channel@1 {
+		reg = <1>;
+		status = "okay";
+	};
+};
+
 /* SMARC LCD0_BKLT_PWM */
 &tpm3 {
 	status = "okay";
