@@ -20,6 +20,7 @@ HOSTCC := gcc $(DTS_INCLUDES)
 PWD := $(shell pwd)
 
 dtb-y += aquila-am69_adapter_panel-cap-touch-10inch-dsi_overlay.dtbo
+dtb-y += aquila-am69_adapter_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += aquila-am69_csi1-ov5640-27mhz_overlay.dtbo
 dtb-y += aquila-am69_csi1-ov5640_overlay.dtbo
 dtb-y += aquila-am69_csi2-ov5640-27mhz_overlay.dtbo
@@ -27,6 +28,7 @@ dtb-y += aquila-am69_csi2-ov5640_overlay.dtbo
 dtb-y += aquila-am69_dsi-to-hdmi_overlay.dtbo
 dtb-y += aquila-am69_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += aquila-am69_panel-cap-touch-10inch-dsi_overlay.dtbo
+dtb-y += aquila-am69_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += aquila-am69_spi1_spidev_overlay.dtbo
 dtb-y += aquila-am69_spi2_spidev_overlay.dtbo
 dtb-y += verdin-am62_dsi-to-hdmi_overlay.dtbo
