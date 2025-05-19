@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * AUO G156HAN03.0 eDP Panel, requires a 142 MHz pixel clock
+ * 
+ * This overlay adds support for generic eDP panels, but the DPU's
+ * clocking might have to be adjusted to create the required
+ * pixel clock.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/fsl,imx95-clock.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pwm/pwm.h>
+
+/ {
+	compatible = "toradex,toradex-smarc-imx95";
+};
+
+&{/} {
+	backlight_edp0: backlight-edp0 {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* SMARC GPIO9 */
+		enable-gpios = <&gpio5 8 GPIO_ACTIVE_HIGH>;
+		/* SMARC GPIO5 as PWM */
+		pwms = <&tpm5 0 6666667 0>;
+	};
+
+	edp_reg: edp-regulator {
+		compatible = "regulator-fixed";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-name = "LCD_VCC";
+	};
+};
+
+/* SMARC DP0, unused */
+&dp0_connector {
+	status = "disabled";
+};
+
+/* 
+ * The AUO G156HAN03.0 panel requires a 142 MHz pixel clock, so we need
+ * to specify a base frequency that can be divided to provide 142 MHz.
+ */
+&dpu {
+	assigned-clocks = <&scmi_clk IMX95_CLK_DISP1PIX>,
+			  <&scmi_clk IMX95_CLK_VIDEOPLL1_VCO>,
+			  <&scmi_clk IMX95_CLK_VIDEOPLL1>;
+	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
+	assigned-clock-rates = <0>, <2840000000>, <284000000>;
+};
+
+&sn65dsi86_out {
+	remote-endpoint = <&panel_edp_in>;
+};
+
+/* SMARC DP0 - Uses the DSI to DP converter */
+&som_dsi2dp_bridge {
+	aux-bus {
+		panel {
+			compatible = "edp-panel";
+			backlight = <&backlight_edp0>;
+			power-supply = <&edp_reg>;
+	
+			port {
+				panel_edp_in: endpoint {
+					remote-endpoint = <&sn65dsi86_out>;
+				};
+			};
+		};
+	};
+};
