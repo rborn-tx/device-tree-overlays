@@ -16,7 +16,7 @@
 #include <dt-bindings/gpio/gpio.h>
 
 #include "display-rvt101hvdwc00b_overlay.dtsi"
-#include "verdin-imx8mm_backlight-dsi_overlay.dtsi"
+#include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
 
 &panel_rvt101hvdwc00 {
 	backlight = <&backlight_verdin_dsi>;
