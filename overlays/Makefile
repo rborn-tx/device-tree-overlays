@@ -96,6 +96,7 @@ dtb-y += verdin-imx8mp_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += verdin-imx8mp_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += verdin-imx8mp_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-imx8mp_spidev_overlay.dtbo
+dtb-y += verdin-imx95_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-imx95_spidev_overlay.dtbo
 
 targets += $(dtb-y)
