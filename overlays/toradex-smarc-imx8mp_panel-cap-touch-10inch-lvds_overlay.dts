@@ -15,7 +15,7 @@
 #include <dt-bindings/pwm/pwm.h>
 
 / {
-	compatible = "toradex,toradex-smarc-imx8mp";
+	compatible = "toradex,smarc-imx8mp";
 };
 
 &{/} {

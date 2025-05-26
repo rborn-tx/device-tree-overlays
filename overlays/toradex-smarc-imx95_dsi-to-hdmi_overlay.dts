@@ -15,7 +15,7 @@
 #include "imx95-pinfunc.h"
 
 / {
-	compatible = "toradex,toradex-smarc-imx95";
+	compatible = "toradex,smarc-imx95";
 };
 
 &{/} {

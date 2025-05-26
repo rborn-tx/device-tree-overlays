@@ -17,7 +17,7 @@
 #include "display-rvt101hvdwc00b_overlay.dtsi"
 
 / {
-	compatible = "toradex,toradex-smarc-imx95";
+	compatible = "toradex,smarc-imx95";
 };
 
 &{/} {

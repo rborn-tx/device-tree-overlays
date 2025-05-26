@@ -9,7 +9,7 @@
 /plugin/;
 
 / {
-	compatible = "toradex,toradex-smarc-imx8mp";
+	compatible = "toradex,smarc-imx8mp";
 };
 
 /* SMARC SPI1 */

@@ -15,7 +15,7 @@
 #include "imx8mp-pinfunc.h"
 
 / {
-	compatible = "toradex,toradex-smarc-imx8mp";
+	compatible = "toradex,smarc-imx8mp";
 };
 
 &{/} {
