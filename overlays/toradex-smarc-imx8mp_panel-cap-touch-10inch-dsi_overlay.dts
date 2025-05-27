@@ -97,10 +97,12 @@
 
 &panel_rvt101hvdwc00b {
 	backlight = <&backlight_lcd1>;
-};
 
-&panel_rvt101hvdwc00b_in {
-	remote-endpoint = <&bridge_lvds_out>;
+	port {
+		panel_rvt101hvdwc00b_in: endpoint {
+			remote-endpoint = <&bridge_lvds_out>;
+		};
+	};
 };
 
 /* SMARC LCD1_BKLT_PWM */

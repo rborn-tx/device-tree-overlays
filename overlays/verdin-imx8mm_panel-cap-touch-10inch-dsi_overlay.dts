@@ -104,6 +104,12 @@
 
 &panel_rvt101hvdwc00b {
 	backlight = <&backlight_verdin_dsi>;
+
+	port {
+		panel_rvt101hvdwc00b_in: endpoint {
+			remote-endpoint = <&lvds_out_panel_riv>;
+		};
+	};
 };
 
 /* Verdin PWM_3_DSI */

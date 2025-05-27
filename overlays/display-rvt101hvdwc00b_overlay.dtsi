@@ -33,11 +33,5 @@
 			vsync-active = <0>;
 			vsync-len = <8 8 8>;
 		};
-
-		port {
-			panel_rvt101hvdwc00b_in: endpoint {
-				remote-endpoint = <&lvds_out_panel_riv>;
-			};
-		};
 	};
 };
