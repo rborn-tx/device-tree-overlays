@@ -57,7 +57,7 @@
 				reg = <2>;
 
 				lvds_out_panel_riv: endpoint {
-					remote-endpoint = <&panel_in_lvds_riv>;
+					remote-endpoint = <&panel_rvt70hslnwac0_in>;
 				};
 			};
 		};
@@ -89,6 +89,14 @@
 		mipi_dsi_bridge2_out: endpoint {
 			attach-bridge;
 			remote-endpoint = <&dsi_riv_in>;
+		};
+	};
+};
+
+&panel_rvt70hslnwac0 {
+	port {
+		panel_rvt70hslnwac0_in: endpoint {
+			remote-endpoint = <&lvds_out_panel_riv>;
 		};
 	};
 };
