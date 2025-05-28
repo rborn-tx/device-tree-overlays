@@ -14,6 +14,8 @@
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/pwm/pwm.h>
 
+#include "display-rvt70hslnwca0_overlay.dtsi"
+
 / {
 	compatible = "toradex,verdin-am62p";
 };
@@ -31,36 +33,6 @@
 		/* Verdin PWM_3_DSI/PWM_3_DSI_LVDS (SODIMM 19) */
 		pwms = <&epwm0 1 6666667 0>;
 	};
-
-	panel-lvds {
-		compatible = "panel-lvds";
-		backlight = <&backlight_verdin_dsi>;
-		data-mapping = "vesa-24";
-		height-mm = <86>;
-		width-mm = <154>;
-
-		panel-timing {
-			clock-frequency = <40800000 51200000 67200000>;
-			de-active = <1>;
-			hactive = <1024>;
-			hback-porch = <160 160 160>;
-			hfront-porch = <16 160 216>;
-			hsync-active = <0>;
-			hsync-len = <1 5 140>;
-			pixelclk-active = <1>;
-			vactive = <600>;
-			vback-porch = <23 23 23>;
-			vfront-porch = <1 12 126>;
-			vsync-active = <0>;
-			vsync-len = <1 10 20>;
-		};
-
-		port {
-			panel_rvt70hslnwca0_in: endpoint {
-				remote-endpoint = <&bridge_lvds_out>;
-			};
-		};
-	};
 };
 
 &dphy_tx0 {
@@ -76,7 +48,7 @@
 		reg = <0>;
 
 		soc_dsi0_out: endpoint {
-			remote-endpoint = <&bridge_dsi_in>;
+			remote-endpoint = <&dsi_lvds_bridge_in>;
 		};
 	};
 
@@ -133,7 +105,7 @@
 			port@0 {
 				reg = <0>;
 
-				bridge_dsi_in: endpoint {
+				dsi_lvds_bridge_in: endpoint {
 					data-lanes = <1 2 3 4>;
 					remote-endpoint = <&soc_dsi0_out>;
 				};
@@ -142,8 +114,8 @@
 			port@2 {
 				reg = <2>;
 
-				bridge_lvds_out: endpoint {
-					remote-endpoint = <&panel_rvt70hslnwca0_in>;
+				dsi_lvds_bridge_out: endpoint {
+					remote-endpoint = <&panel_in_rvt70hslnwca0>;
 				};
 			};
 		};
@@ -159,5 +131,15 @@
 		pinctrl-0 = <&pinctrl_dsi1_int>, <&pinctrl_i2s_2_bclk_gpio>;
 		/* Verdin I2S_2_BCLK (SODIMM 42) */
 		reset-gpios = <&main_gpio0 35 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&panel_rvt70hslnwca0 {
+	backlight = <&backlight_verdin_dsi>;
+
+	port {
+		panel_in_rvt70hslnwca0: endpoint {
+			remote-endpoint = <&dsi_lvds_bridge_out>;
+		};
 	};
 };
