@@ -29,8 +29,8 @@
 		default-brightness-level = <4>;
 		/* Verdin I2S_2_D_OUT (SODIMM 46) */
 		enable-gpios = <&gpio5 4 GPIO_ACTIVE_HIGH>;
-		/* Verdin PWM_3_DSI (SODIMM 19) */
-		pwms = <&tpm6 2 6666667 PWM_POLARITY_INVERTED>;
+		/* Verdin PWM_2 (SODIMM 16) */
+		pwms = <&tpm5 0 6666667 PWM_POLARITY_INVERTED>;
 	};
 
 	panel-lvds-native {
@@ -143,7 +143,7 @@
 	};
 };
 
-/* Verdin PWM_3_DSI */
-&tpm6 {
+/* Verdin PWM_2 */
+&tpm5 {
 	status = "okay";
 };
