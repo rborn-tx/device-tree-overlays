@@ -55,6 +55,7 @@ dtb-y += colibri-imx7_panel-res-touch-7inch_overlay.dtbo
 dtb-y += colibri-imx7_spidev_overlay.dtbo
 dtb-y += colibri-imx7_vga-640x480_overlay.dtbo
 dtb-y += colibri-imx8x_hmp_overlay.dtbo
+dtb-y += toradex-smarc-imx8mp_dsi-to-hdmi_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi0-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi0-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi1-cs0_spidev_overlay.dtbo
