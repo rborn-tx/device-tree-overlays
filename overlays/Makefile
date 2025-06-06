@@ -58,6 +58,7 @@ dtb-y += colibri-imx8x_hmp_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_dsi-to-hdmi_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_panel-cap-touch-10inch-lvds_overlay.dtbo
+dtb-y += toradex-smarc-imx8mp_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi0-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi0-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi1-cs0_spidev_overlay.dtbo
