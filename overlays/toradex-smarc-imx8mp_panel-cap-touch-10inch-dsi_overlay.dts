@@ -14,19 +14,10 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/gpio/gpio.h>
 #include "display-rvt101hvdwc00b_overlay.dtsi"
+#include "toradex-smarc_backlight-lcd1_overlay.dtsi"
 
 / {
 	compatible = "toradex,smarc-imx8mp";
-};
-
-&{/} {
-	backlight_lcd1: backlight-lcd1 {
-		compatible = "pwm-backlight";
-		brightness-levels = <0 45 63 88 119 158 203 255>;
-		default-brightness-level = <4>;
-		/* SMARC LCD1_BKLT_PWM */
-		pwms = <&pwm1 0 6666667 0>;
-	};
 };
 
 /* I2C on DSI Connector Pins 52/54 */
@@ -102,9 +93,4 @@
 			remote-endpoint = <&bridge_lvds_out>;
 		};
 	};
-};
-
-/* SMARC LCD1_BKLT_PWM */
-&pwm1 {
-	status = "okay";
 };
