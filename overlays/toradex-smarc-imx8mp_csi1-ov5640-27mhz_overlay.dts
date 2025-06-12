@@ -10,8 +10,87 @@
 /dts-v1/;
 /plugin/;
 
-#include "toradex-smarc-imx8mp_csi1-ov5640_overlay.dts"
+#include <dt-bindings/gpio/gpio.h>
 
-&clk_csi_1_ov5640 {
-	clock-frequency = <27000000>;
+/ {
+	compatible = "toradex,smarc-imx8mp";
+};
+
+&{/} {
+	clk_csi_1_ov5640: ov5640-csi-1-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <27000000>;
+	};
+
+	regulator_camera_csi_1: regulator-camera-csi-1 {
+		compatible = "regulator-fixed";
+		/* SMARC GPIO1 as CAM1_PWR# - Camera Connector 24 */
+		gpios = <&som_gpio_expander 1 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-name = "V_CSI";
+		startup-delay-us = <5000>;
+	};
+};
+
+&cameradev {
+	status = "okay";
+};
+
+/* SMARC I2C_CAM1 */
+&i2c5 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	camera@3c {
+		compatible = "ovti,ov5640";
+		reg = <0x3c>;
+		clocks = <&clk_csi_1_ov5640>;
+		clock-names = "xclk";
+		/* SMARC GPIO3 as CAM1_RST# - Camera Connector 11 */
+		reset-gpios = <&som_gpio_expander 3 GPIO_ACTIVE_LOW>;
+		AVDD-supply = <&regulator_camera_csi_1>;
+		DVDD-supply = <&regulator_camera_csi_1>;
+		DOVDD-supply = <&regulator_camera_csi_1>;
+		PVDD-supply = <&regulator_camera_csi_1>;
+
+		port {
+			ov5640_cam1_ep: endpoint {
+				clock-lanes = <0>;
+				data-lanes = <1 2>;
+				remote-endpoint = <&mipi_csi_0_ep>;
+			};
+		};
+	};
+};
+
+&isi_0 {
+	status = "okay";
+
+	cap_device {
+		status = "okay";
+	};
+
+	m2m_device {
+		status = "okay";
+	};
+};
+
+/* SMARC CSI1 */
+&mipi_csi_0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	port@0 {
+		reg = <0>;
+
+		mipi_csi_0_ep: endpoint {
+			csis-hs-settle = <13>;
+			csis-clk-settle = <2>;
+			csis-wclk;
+			data-lanes = <2>;
+			remote-endpoint = <&ov5640_cam1_ep>;
+		};
+	};
 };
