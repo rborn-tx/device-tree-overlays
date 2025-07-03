@@ -68,11 +68,6 @@
 	status = "okay";
 };
 
-&lvds_dsi_mux_hog {
-	/* LVDS_DSI_SEL as DSI */
-	output-low;
-};
-
 &mipi_dsi {
 	#address-cells = <1>;
 	#size-cells = <0>;

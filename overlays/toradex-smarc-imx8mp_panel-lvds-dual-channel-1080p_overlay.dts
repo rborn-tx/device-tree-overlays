@@ -84,9 +84,14 @@
 	status = "okay";
 };
 
-&lvds_dsi_mux_hog {
-	/* LVDS_DSI_SEL as LVDS */
-	output-high;
+&gpio3 {
+	lvds-dsi-mux-hog {
+		gpio-hog;
+		gpios = <7 GPIO_ACTIVE_HIGH>;
+		line-name = "LVDS_DSI_SEL";
+		/* LVDS_DSI_SEL as DSI */
+		output-high;
+	};
 };
 
 /* SMARC LCD0_BKLT_PWM */
