@@ -43,7 +43,7 @@
 		width-mm = <217>;
 
 		panel-timing {
-			clock-frequency = <68900000 71100000 73400000>;
+			clock-frequency = <70000000>;
 			de-active = <1>;
 			hactive = <1280 1280 1280>;
 			hback-porch = <23 60 71>;
@@ -79,7 +79,7 @@
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1_VCO>,
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1>;
 	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-rates = <0>, <4008000000>, <445333334>;
+	assigned-clock-rates = <0>, <3360000000>, <420000000>;
 	status = "okay";
 };
 
@@ -93,7 +93,7 @@
 		compatible = "ti,sn65dsi84";
 		reg = <0x2c>;
 		/* Verdin GPIO_10_DSI (DSI_1_BKL_EN, SODIMM 21) */
-		enable-gpios = <&som_gpio_expander 3 GPIO_ACTIVE_LOW>;
+		enable-gpios = <&som_gpio_expander 3 GPIO_ACTIVE_HIGH>;
 
 		ports {
 			#address-cells = <1>;
@@ -125,7 +125,7 @@
 		pinctrl-0 = <&pinctrl_i2s_2_bclk_gpio>;
 		/* Verdin GPIO_9_DSI (DSI_1_INT#, SODIMM 17) */
 		interrupt-parent = <&som_gpio_expander>;
-		interrupts = <2 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <2 IRQ_TYPE_EDGE_FALLING>;
 		/* Verdin I2S_2_BCLK (SODIMM 42) */
 		reset-gpios = <&gpio5 6 GPIO_ACTIVE_LOW>;
 	};
