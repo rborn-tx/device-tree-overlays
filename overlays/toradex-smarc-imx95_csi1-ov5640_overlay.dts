@@ -80,11 +80,11 @@
 };
 
 /* SMARC I2C_CAM1 */
-&lpi2c7 {
+&i2c_cam1 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	camera@3c {
+	ov5640_cam_csi_1: camera@3c {
 		compatible = "ovti,ov5640";
 		reg = <0x3c>;
 		clocks = <&clk_csi_1_ov5640>;

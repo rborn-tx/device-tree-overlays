@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * CSI Camera Module OV5640 overlay for SMARC CSI1,
+ * for Toradex SMARC iMX95 v1.0 only
+ *
+ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "toradex-smarc-imx95_csi1-ov5640_overlay.dts"
+
+/ {
+	compatible = "toradex,smarc-imx95";
+};
+
+/* SMARC I2C_CAM1 is a different node from v1.1 onwards, move the camera definition */
+/delete-node/ &ov5640_cam_csi_1;
+
+/* SMARC I2C_CAM1 on v1.0 */
+&lpi2c7 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	camera@3c {
+		compatible = "ovti,ov5640";
+		reg = <0x3c>;
+		clocks = <&clk_csi_1_ov5640>;
+		clock-names = "xclk";
+		/* SMARC GPIO3 as CAM1_RST# - Camera Connector 11 */
+		reset-gpios = <&gpio5 1 GPIO_ACTIVE_LOW>;
+		AVDD-supply = <&regulator_camera_csi_1>;
+		DVDD-supply = <&regulator_camera_csi_1>;
+		DOVDD-supply = <&regulator_camera_csi_1>;
+		PVDD-supply = <&regulator_camera_csi_1>;
+
+		port {
+			ov5640_cam1_ep: endpoint {
+				clock-lanes = <0>;
+				data-lanes = <1 2>;
+				remote-endpoint = <&mipi_csi0_in>;
+			};
+		};
+	};
+};
