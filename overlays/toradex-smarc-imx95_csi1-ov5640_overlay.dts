@@ -97,7 +97,7 @@
 		PVDD-supply = <&regulator_camera_csi_1>;
 
 		port {
-			ov5640_cam0_ep: endpoint {
+			ov5640_cam1_ep: endpoint {
 				clock-lanes = <0>;
 				data-lanes = <1 2>;
 				remote-endpoint = <&mipi_csi0_in>;
@@ -123,7 +123,7 @@
 			mipi_csi0_in: endpoint {
 				clock-lanes = <0>;
 				data-lanes = <1 2>;
-				remote-endpoint = <&ov5640_cam0_ep>;
+				remote-endpoint = <&ov5640_cam1_ep>;
 			};
 		};
 
