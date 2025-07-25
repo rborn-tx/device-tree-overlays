@@ -86,21 +86,12 @@
 };
 
 &dpu {
-	assigned-clocks = <&scmi_clk IMX95_CLK_DISP1PIX>,
-			  <&scmi_clk IMX95_CLK_VIDEOPLL1_VCO>,
-			  <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-rates = <0>, <4008000000>, <445333334>;
 	status = "okay";
 };
 
 &ldb {
 	#address-cells = <1>;
 	#size-cells = <0>;
-	assigned-clocks = <&scmi_clk IMX95_CLK_LDBPLL_VCO>,
-			  <&scmi_clk IMX95_CLK_LDBPLL>;
-	/* 3*7*pixelclk and 7*pixelclk */
-	assigned-clock-rates = <2908500000>, <969500000>;
 	status = "okay";
 
 	channel@0 {
