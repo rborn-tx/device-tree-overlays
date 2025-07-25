@@ -113,7 +113,7 @@
 
 	touch@4a {
 		compatible = "atmel,maxtouch";
-		reg = <0x41>;
+		reg = <0x4a>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_i2s_2_d_in_gpio>, <&pinctrl_i2s_2_sync_gpio>;
 		/* Verdin I2S_2_SYNC as GPIO (SODIMM 44) */
