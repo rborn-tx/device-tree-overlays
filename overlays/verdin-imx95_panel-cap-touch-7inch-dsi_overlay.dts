@@ -70,7 +70,7 @@
 				reg = <0>;
 
 				dsi_lvds_bridge_in: endpoint {
-					data-lanes = <1 2 3 4>;
+					data-lanes = <1 2>;
 					remote-endpoint = <&dsi0_out>;
 				};
 			};
