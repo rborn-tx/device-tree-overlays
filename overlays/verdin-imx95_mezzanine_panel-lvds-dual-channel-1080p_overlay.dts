@@ -92,6 +92,10 @@
 &ldb {
 	#address-cells = <1>;
 	#size-cells = <0>;
+	assigned-clocks = <&scmi_clk IMX95_CLK_LDBPLL_VCO>,
+			  <&scmi_clk IMX95_CLK_LDBPLL>;
+	/* 3*7*pixelclk and 7*pixelclk */
+	assigned-clock-rates = <2908500000>, <969500000>;
 	status = "okay";
 
 	channel@0 {
