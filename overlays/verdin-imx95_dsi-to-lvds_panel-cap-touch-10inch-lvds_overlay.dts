@@ -64,6 +64,15 @@
 			};
 		};
 	};
+
+	reg_dsi_lvds: regulator-dsi-lvds {
+		compatible = "regulator-fixed";
+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+		gpios = <&gpio1 14 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
 };
 
 &display_pixel_link {
@@ -128,6 +137,7 @@
 		interrupts = <2 IRQ_TYPE_EDGE_FALLING>;
 		/* Verdin I2S_2_BCLK (SODIMM 42) */
 		reset-gpios = <&gpio5 6 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&reg_dsi_lvds>;
 	};
 };
 
