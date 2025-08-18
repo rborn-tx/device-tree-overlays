@@ -55,6 +55,7 @@ dtb-y += verdin-am62p_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += verdin-am62p_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += verdin-am62p_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-am62p_spidev_overlay.dtbo
+dtb-y += verdin-am62p_uart4-mcu_overlay.dtbo
 
 targets += $(dtb-y)
 always  := $(dtb-y)
