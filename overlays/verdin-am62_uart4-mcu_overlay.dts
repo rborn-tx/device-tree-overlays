@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2024 Toradex
+ *
+ * Verdin AM62 Cortex-M4F debug UART
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "toradex,verdin-am62";
+};
+
+&mcu_uart0 {
+	status = "reserved";
+};
