@@ -15,18 +15,15 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/gpio/gpio.h>
 #include "display-rvt101hvdwc00b_overlay.dtsi"
+#include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
 
-&{/} {
-	backlight_verdin_dsi: backlight-verdin-dsi {
-		compatible = "pwm-backlight";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
-		brightness-levels = <0 45 63 88 119 158 203 255>;
-		default-brightness-level = <4>;
-		/* Verdin I2S_2_D_OUT */
-		enable-gpios = <&gpio5 1 GPIO_ACTIVE_HIGH>;
-		/* Verdin PWM_3_DSI */
-		pwms = <&pwm3 0 6666667 0>;
+&panel_rvt101hvdwc00 {
+	backlight = <&backlight_verdin_dsi>;
+
+	port {
+		panel_in_rvt101hvdwc00: endpoint {
+			remote-endpoint = <&dsi_lvds_bridge_out>;
+		};
 	};
 };
 
@@ -52,6 +49,7 @@
 		enable-gpios = <&gpio4 28 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio_10_dsi>;
+		status = "okay";
 
 		ports {
 			#address-cells = <1>;
@@ -60,17 +58,17 @@
 			port@0 {
 				reg = <0>;
 
-				dsi_riv_in: endpoint {
+				dsi_lvds_bridge_in: endpoint {
 					data-lanes = <1 2 3 4>;
-					remote-endpoint = <&mipi_dsi_bridge2_out>;
+					remote-endpoint = <&mipi_dsi_bridge1_out>;
 				};
 			};
 
 			port@2 {
 				reg = <2>;
 
-				lvds_out_panel_riv: endpoint {
-					remote-endpoint = <&panel_rvt101hvdwc00b_in>;
+				dsi_lvds_bridge_out: endpoint {
+					remote-endpoint = <&panel_in_rvt101hvdwc00>;
 				};
 			};
 		};
@@ -86,6 +84,7 @@
 		pinctrl-0 = <&pinctrl_gpio_9_dsi>, <&pinctrl_i2s_2_bclk_touch_reset>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
 		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+		status = "okay";
 	};
 };
 
@@ -100,9 +99,9 @@
 	status = "okay";
 
 	port@1 {
-		mipi_dsi_bridge2_out: endpoint {
+		mipi_dsi_bridge1_out: endpoint {
 			attach-bridge;
-			remote-endpoint = <&dsi_riv_in>;
+			remote-endpoint = <&dsi_lvds_bridge_in>;
 		};
 	};
 };
@@ -112,20 +111,5 @@
 };
 
 &ml_vipsi {
-	status = "okay";
-};
-
-&panel_rvt101hvdwc00b {
-	backlight = <&backlight_verdin_dsi>;
-
-	port {
-		panel_rvt101hvdwc00b_in: endpoint {
-			remote-endpoint = <&lvds_out_panel_riv>;
-		};
-	};
-};
-
-/* Verdin PWM_3_DSI */
-&pwm3 {
 	status = "okay";
 };

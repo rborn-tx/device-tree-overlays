@@ -15,11 +15,7 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/gpio/gpio.h>
 #include "display-rvt70hslnwca0_overlay.dtsi"
-
-&backlight {
-	pwms = <&pwm1 0 6666667 0>;
-	status = "okay";
-};
+#include "verdin-imx8mm_backlight-dsi_overlay.dtsi"
 
 &gpu {
 	status = "okay";
@@ -39,6 +35,7 @@
 		enable-gpios = <&gpio3 3 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio_10_dsi>;
+		status = "okay";
 
 		ports {
 			#address-cells = <1>;
@@ -47,17 +44,17 @@
 			port@0 {
 				reg = <0>;
 
-				dsi_riv_in: endpoint {
+				dsi_lvds_bridge_in: endpoint {
 					data-lanes = <1 2 3 4>;
-					remote-endpoint = <&mipi_dsi_bridge2_out>;
+					remote-endpoint = <&mipi_dsi_bridge1_out>;
 				};
 			};
 
 			port@2 {
 				reg = <2>;
 
-				lvds_out_panel_riv: endpoint {
-					remote-endpoint = <&panel_rvt70hslnwac0_in>;
+				dsi_lvds_bridge_out: endpoint {
+					remote-endpoint = <&panel_in_rvt70hslnwca0>;
 				};
 			};
 		};
@@ -73,6 +70,7 @@
 		pinctrl-0 = <&pinctrl_gpio_9_dsi>, <&pinctrl_i2s_2_bclk_touch_reset>;
 		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
 		reset-gpios = <&gpio3 23 GPIO_ACTIVE_LOW>;
+		status = "okay";
 	};
 };
 
@@ -86,22 +84,19 @@
 	status = "okay";
 
 	port@1 {
-		mipi_dsi_bridge2_out: endpoint {
+		mipi_dsi_bridge1_out: endpoint {
 			attach-bridge;
-			remote-endpoint = <&dsi_riv_in>;
+			remote-endpoint = <&dsi_lvds_bridge_in>;
 		};
 	};
 };
 
 &panel_rvt70hslnwac0 {
+	backlight = <&backlight_verdin_dsi>;
+
 	port {
-		panel_rvt70hslnwac0_in: endpoint {
-			remote-endpoint = <&lvds_out_panel_riv>;
+		panel_in_rvt70hslnwca0: endpoint {
+			remote-endpoint = <&dsi_lvds_bridge_out>;
 		};
 	};
-};
-
-/* Verdin PWM_3_DSI */
-&pwm1 {
-	status = "okay";
 };

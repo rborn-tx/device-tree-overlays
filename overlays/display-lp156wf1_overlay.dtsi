@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2020-2022 Toradex
+ */
+
+// Display timing for LP156WF1 panel 1920x1080p60. Standard: SMPTE 274M
+
+&{/} {
+	panel_lp156wf1: panel-lp156wf1 {
+		compatible = "panel-lvds";
+		data-mapping = "jeida-18";
+		height-mm = <198>;
+		width-mm = <348>;
+		status = "okay";
+
+		panel-timing {
+			clock-frequency = <138500000>;
+			hactive = <1920>;
+			vactive = <1080>;
+			hsync-len = <32>;
+			hfront-porch = <48>;
+			hback-porch = <80>;
+			vfront-porch = <9>;
+			vback-porch = <23>;
+			vsync-len = <5>;
+		};
+	};
+};
