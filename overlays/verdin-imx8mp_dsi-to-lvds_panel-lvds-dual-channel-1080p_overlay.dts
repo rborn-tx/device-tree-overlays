@@ -20,6 +20,13 @@
 #include "display-lp156wf1_overlay.dtsi"
 #include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
 
+&backlight_verdin_dsi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
+	/* Verdin I2S_2_D_OUT (DSI_1_BKL_EN/DSI_1_BKL_EN_LVDS, SODIMM 46) */
+	enable-gpios = <&gpio5 1 GPIO_ACTIVE_HIGH>;
+};
+
 &gpu_2d {
 	status = "okay";
 };
