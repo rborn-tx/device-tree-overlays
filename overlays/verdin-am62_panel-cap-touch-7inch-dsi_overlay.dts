@@ -20,12 +20,8 @@
 &{/} {
 	backlight: backlight {
 		compatible = "pwm-backlight";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2s_2_d_out_gpio>;
 		brightness-levels = <0 45 63 88 119 158 203 255>;
 		default-brightness-level = <4>;
-		/* Verdin DSI_1_BKL_EN_LVDS (shared with I2S_2_D_OUT from MCASP1, SODIMM 46) */
-		enable-gpios = <&main_gpio0 34 GPIO_ACTIVE_HIGH>;
 		power-supply = <&reg_3v3>;
 		/* Verdin PWM_3_DSI/PWM_3_DSI_LVDS (SODIMM 19) */
 		pwms = <&epwm1 0 6666667 0>;
