@@ -23,12 +23,8 @@
 &{/} {
 	backlight_verdin_dsi: backlight-verdin-dsi {
 		compatible = "pwm-backlight";
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_i2s_2_d_out_gpio>;
 		brightness-levels = <0 45 63 88 119 158 203 255>;
 		default-brightness-level = <4>;
-		/* Verdin I2S_2_D_OUT (SODIMM 46) */
-		enable-gpios = <&gpio5 4 GPIO_ACTIVE_HIGH>;
 		/* Verdin PWM_3_DSI (SODIMM 19) */
 		pwms = <&tpm6 2 6666667 0>;
 	};
