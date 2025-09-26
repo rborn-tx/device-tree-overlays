@@ -19,7 +19,7 @@
 #include <dt-bindings/pwm/pwm.h>
 
 #include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
-#include "display-lp156wf1_overlay.dtsi"
+#include "display-lt170410-dsi-lvds_overlay.dtsi"
 
 &{/} {
 	reg_dsi_lvds: regulator-dsi-lvds {
