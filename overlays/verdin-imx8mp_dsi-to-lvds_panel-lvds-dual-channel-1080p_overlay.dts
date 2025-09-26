@@ -20,6 +20,17 @@
 #include "display-lp156wf1_overlay.dtsi"
 #include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
 
+&{/} {
+	reg_dsi_lvds: regulator-dsi-lvds {
+		compatible = "regulator-fixed";
+		enable-active-high;
+		/* Verdin CTRL_SLEEP_MOCI# (SODIMM 256) */
+		gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+		regulator-name = "DSI_1_PWR_EN";
+	};
+};
+
 &backlight_verdin_dsi {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
@@ -69,7 +80,7 @@
 				reg = <2>;
 
 				dsi_lvds_bridge_out: endpoint {
-					remote-endpoint = <&panel_in_lt170410>;
+					remote-endpoint = <&panel_in_lp156wf1>;
 				};
 			};
 		};
@@ -117,6 +128,16 @@
 
 &ml_vipsi {
 	status = "okay";
+};
+
+&panel_lp156wf1 {
+	backlight = <&backlight_verdin_dsi>;
+
+	port {
+		panel_in_lp156wf1: endpoint {
+			remote-endpoint = <&dsi_lvds_bridge_out>;
+		};
+	};
 };
 
 &vpu_g1 {
