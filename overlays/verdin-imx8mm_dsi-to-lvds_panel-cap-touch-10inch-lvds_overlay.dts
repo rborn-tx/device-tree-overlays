@@ -32,6 +32,10 @@
 };
 
 &backlight_verdin_dsi {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_i2s_2_d_out_dsi_1_bkl_en>;
+	/* Verdin I2S_2_D_OUT (DSI_1_BKL_EN/DSI_1_BKL_EN_LVDS, SODIMM 46) */
+	enable-gpios = <&gpio3 24 GPIO_ACTIVE_HIGH>;
 	pwms = <&pwm1 0 6666667 PWM_POLARITY_INVERTED>;
 };
 
