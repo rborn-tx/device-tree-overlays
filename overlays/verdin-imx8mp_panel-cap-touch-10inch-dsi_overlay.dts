@@ -17,7 +17,7 @@
 #include "display-rvt101hvdwc00b_overlay.dtsi"
 #include "verdin-imx8mp_backlight-dsi_overlay.dtsi"
 
-&panel_rvt101hvdwc00 {
+&panel_rvt101hvdwc00b {
 	backlight = <&backlight_verdin_dsi>;
 
 	port {
