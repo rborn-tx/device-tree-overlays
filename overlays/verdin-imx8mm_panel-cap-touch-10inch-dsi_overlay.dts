@@ -91,7 +91,7 @@
 	};
 };
 
-&panel_rvt101hvdwc00 {
+&panel_rvt101hvdwc00b {
 	backlight = <&backlight_verdin_dsi>;
 
 	port {
