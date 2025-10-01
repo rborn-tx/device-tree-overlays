@@ -73,7 +73,7 @@
 	status = "okay";
 };
 
-&dss_ports {
+&dss0_ports {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
