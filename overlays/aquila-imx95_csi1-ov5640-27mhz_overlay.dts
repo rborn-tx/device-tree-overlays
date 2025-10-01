@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * CSI_1 Arducam Camera Module OV5640 with 27MHz Oscillator overlay for Aquila iMX95
+ *
+ * https://www.toradex.com/accessories/csi-camera-ov5640
+ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "aquila-imx95_csi1-ov5640_overlay.dts"
+
+&clk_csi_1_ov5640 {
+	clock-frequency = <27000000>;
+};
