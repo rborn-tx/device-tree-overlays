@@ -38,6 +38,7 @@ dtb-y += aquila-imx95_csi1-ov5640_overlay.dtbo
 dtb-y += aquila-imx95_csi2-ov5640-27mhz_overlay.dtbo
 dtb-y += aquila-imx95_csi2-ov5640_overlay.dtbo
 dtb-y += aquila-imx95_dsi-to-hdmi_overlay.dtbo
+dtb-y += aquila-imx95_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += aquila-imx95_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += aquila-imx95_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += aquila-imx95_spi1_spidev_overlay.dtbo
