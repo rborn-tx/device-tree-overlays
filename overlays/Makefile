@@ -38,6 +38,7 @@ dtb-y += aquila-imx95_csi1-ov5640_overlay.dtbo
 dtb-y += aquila-imx95_csi2-ov5640-27mhz_overlay.dtbo
 dtb-y += aquila-imx95_csi2-ov5640_overlay.dtbo
 dtb-y += aquila-imx95_panel-cap-touch-10inch-dsi_overlay.dtbo
+dtb-y += aquila-imx95_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += aquila-imx95_spi1_spidev_overlay.dtbo
 dtb-y += aquila-imx95_spi2_spidev_overlay.dtbo
 dtb-y += colibri-imx8x_disable-cm40-uart_overlay.dtbo
