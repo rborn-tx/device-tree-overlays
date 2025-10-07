@@ -4,7 +4,7 @@
  *
  * CSI Camera Module OV5640 overlay for SMARC CSI1
  *
- * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
+ * https://developer.toradex.com/hardware/legacy-products/other/csi-camera-module-5mp-ov5640
  */
 
 /dts-v1/;
