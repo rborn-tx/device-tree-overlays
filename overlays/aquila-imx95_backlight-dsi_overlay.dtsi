@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * Backlight on DSI connector
+ */
+
+&{/} {
+	backlight_aquila_dsi: backlight-aquila-dsi {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* Aquila PWM_3_DSI */
+		pwms = <&tpm5  0 6666667 0>;
+	};
+};
+
+/* Aquila PWM_3_DSI */
+&tpm5 {
+	status = "okay";
+};
