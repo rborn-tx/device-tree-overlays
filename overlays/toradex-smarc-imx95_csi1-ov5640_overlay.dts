@@ -25,11 +25,8 @@
 
 	regulator_camera_csi_1: regulator-camera-csi-1 {
 		compatible = "regulator-fixed";
-		/* SMARC GPIO1 as CAM1_PWR# - Camera Connector 24 */
-		gpios = <&som_gpio_expander_1 1 GPIO_ACTIVE_HIGH>;
-		enable-active-high;
+		regulator-always-on;
 		regulator-name = "V_CSI";
-		startup-delay-us = <5000>;
 	};
 };
 
@@ -89,6 +86,8 @@
 		reg = <0x3c>;
 		clocks = <&clk_csi_1_ov5640>;
 		clock-names = "xclk";
+		/* SMARC GPIO1 as CAM1_PWR# - Camera Connector 24 */
+		powerdown-gpios = <&som_gpio_expander_1 1 GPIO_ACTIVE_LOW>;
 		/* SMARC GPIO3 as CAM1_RST# - Camera Connector 11 */
 		reset-gpios = <&gpio5 1 GPIO_ACTIVE_LOW>;
 		AVDD-supply = <&regulator_camera_csi_1>;
