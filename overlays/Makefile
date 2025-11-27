@@ -94,7 +94,6 @@ dtb-y += verdin-imx8mm_spidev_overlay.dtbo
 dtb-y += verdin-imx8mp_dsi-to-hdmi_overlay.dtbo
 dtb-y += verdin-imx8mp_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += verdin-imx8mp_dsi-to-lvds_panel-lvds-dual-channel-1080p_overlay.dtbo
-dtb-y += verdin-imx8mp_hdmi_overlay.dtbo
 dtb-y += verdin-imx8mp_hmp_overlay.dtbo
 dtb-y += verdin-imx8mp_mezzanine_ov5640-27mhz-alt-jumpers_overlay.dtbo
 dtb-y += verdin-imx8mp_mezzanine_ov5640-27mhz-default-jumpers_overlay.dtbo
