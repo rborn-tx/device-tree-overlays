@@ -26,7 +26,7 @@
 	regulator_camera_csi_2: regulator-camera-csi-2 {
 		compatible = "regulator-fixed";
 		/* Aquila GPIO_16_CSI_2 - Camera Connector 24 */
-		gpios = <&som_gpio_expander 3 GPIO_ACTIVE_HIGH>;
+		gpios = <&som_gpio_expander_1 3 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 		regulator-name = "V_CSI";
 		startup-delay-us = <5000>;
@@ -98,9 +98,9 @@
 		DOVDD-supply = <&regulator_camera_csi_2>;
 		PVDD-supply = <&regulator_camera_csi_2>;
 		/* Aquila GPIO_14_CSI_2 - Camera Connector 22 */
-		powerdown-gpios = <&som_gpio_expander 1 GPIO_ACTIVE_HIGH>;
+		powerdown-gpios = <&som_gpio_expander_1 1 GPIO_ACTIVE_HIGH>;
 		/* Aquila GPIO_13_CSI_2 - Camera Connector 11 */
-		reset-gpios = <&som_gpio_expander 0 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&som_gpio_expander_1 0 GPIO_ACTIVE_LOW>;
 
 		port {
 			ov5640_cam2_ep: endpoint {
