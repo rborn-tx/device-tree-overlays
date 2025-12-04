@@ -62,7 +62,7 @@
 	};
 };
 
-&dp0_connector {
+&dp_1_connector {
 	status = "disabled";
 };
 
