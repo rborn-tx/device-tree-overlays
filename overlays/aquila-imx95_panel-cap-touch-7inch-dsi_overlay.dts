@@ -19,7 +19,7 @@
 #include "display-rvt70hslnwca0_overlay.dtsi"
 
 / {
-	compatible = "toradex,smarc-imx95";
+	compatible = "toradex,aquila-imx95";
 };
 
 &display_pixel_link {
