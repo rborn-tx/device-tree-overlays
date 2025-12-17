@@ -25,7 +25,7 @@
 	regulator_camera_csi_1: regulator-camera-csi-1 {
 		compatible = "regulator-fixed";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio12_csi_1>;
+		pinctrl-0 = <&pinctrl_gpio_12_csi_1>;
 		/* Aquila GPIO_12_CSI_1 - Camera Connector 24 */
 		gpios = <&gpio3 22 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
@@ -89,7 +89,7 @@
 		compatible = "ovti,ov5640";
 		reg = <0x3c>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio9_csi_1>, <&pinctrl_gpio10_csi_1>;
+		pinctrl-0 = <&pinctrl_gpio_9_csi_1>, <&pinctrl_gpio_10_csi_1>;
 		clocks = <&clk_csi_1_ov5640>;
 		clock-names = "xclk";
 		AVDD-supply = <&regulator_camera_csi_1>;

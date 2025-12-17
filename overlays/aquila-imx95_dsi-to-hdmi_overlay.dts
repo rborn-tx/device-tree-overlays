@@ -66,7 +66,7 @@
 		compatible = "lontium,lt8912b";
 		reg = <0x48>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio20_dsi_1>;
+		pinctrl-0 = <&pinctrl_gpio_20_dsi_1>;
 		/* Aquila GPIO_20_DSI_1 */
 		reset-gpios = <&gpio5 14 GPIO_ACTIVE_LOW>;
 

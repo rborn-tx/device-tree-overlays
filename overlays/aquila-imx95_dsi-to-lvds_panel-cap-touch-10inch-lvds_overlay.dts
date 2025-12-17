@@ -25,7 +25,7 @@
 	backlight_dsi1_lvds: backlight-dsi1-lvds {
 		compatible = "pwm-backlight";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio19_dsi_1>;
+		pinctrl-0 = <&pinctrl_gpio_19_dsi_1>;
 		brightness-levels = <0 45 63 88 119 158 203 255>;
 		default-brightness-level = <4>;
 		/* Aquila GPIO_19_DSI_1 */
@@ -94,7 +94,7 @@
 		compatible = "ti,sn65dsi84";
 		reg = <0x2c>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio20_dsi_1>;
+		pinctrl-0 = <&pinctrl_gpio_20_dsi_1>;
 		/* Aquila GPIO_20_DSI_1 */
 		enable-gpios = <&gpio5 14 GPIO_ACTIVE_HIGH>;
 
@@ -125,7 +125,7 @@
 		compatible = "atmel,maxtouch";
 		reg = <0x4a>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio17_dsi_1>, <&pinctrl_gpio18_dsi_1>;
+		pinctrl-0 = <&pinctrl_gpio_17_dsi_1>, <&pinctrl_gpio_18_dsi_1>;
 		/* Aquila GPIO_17_DSI_1 */
 		interrupt-parent = <&gpio2>;
 		interrupts = <7 IRQ_TYPE_EDGE_FALLING>;

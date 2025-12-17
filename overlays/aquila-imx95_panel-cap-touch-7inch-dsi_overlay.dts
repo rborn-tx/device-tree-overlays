@@ -79,7 +79,7 @@
 		compatible = "ilitek,ili2132";
 		reg = <0x41>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio17_dsi_1>, <&pinctrl_gpio18_dsi_1>;
+		pinctrl-0 = <&pinctrl_gpio_17_dsi_1>, <&pinctrl_gpio_18_dsi_1>;
 		/* Aquila GPIO_17_DSI_1 */
 		interrupt-parent = <&gpio2>;
 		interrupts = <7 IRQ_TYPE_EDGE_RISING>;
