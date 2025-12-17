@@ -53,7 +53,7 @@
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1_VCO>,
 			  <&scmi_clk IMX95_CLK_VIDEOPLL1>;
 	assigned-clock-parents = <&scmi_clk IMX95_CLK_VIDEOPLL1>;
-	assigned-clock-rates = <0>, <3360000000>, <420000000>;
+	assigned-clock-rates = <0>, <4008000000>, <445333334>;
 	status = "okay";
 };
 
