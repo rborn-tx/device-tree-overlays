@@ -6,7 +6,7 @@
 // RVT70HSLNWCA0 DSI display (7 inch) with a resolution of 1024x600 pixel.
 
 &{/} {
-	panel_rvt70hslnwac0: panel-rvt70hslnwac0 {
+	panel_rvt70hslnwca0: panel-rvt70hslnwca0 {
 		compatible = "panel-lvds";
 		backlight = <&backlight>;
 		data-mapping = "vesa-24";

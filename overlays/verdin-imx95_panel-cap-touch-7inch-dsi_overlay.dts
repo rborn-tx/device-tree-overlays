@@ -76,7 +76,7 @@
 				reg = <2>;
 
 				dsi_lvds_bridge_out: endpoint {
-					remote-endpoint = <&panel_rvt70hslnwac0_in>;
+					remote-endpoint = <&panel_rvt70hslnwca0_in>;
 				};
 			};
 		};
@@ -112,7 +112,7 @@
 	};
 };
 
-&panel_rvt70hslnwac0 {
+&panel_rvt70hslnwca0 {
 	backlight = <&backlight_verdin_dsi>;
 
 	panel-timing {
@@ -120,7 +120,7 @@
 	};
 
 	port {
-		panel_rvt70hslnwac0_in: endpoint {
+		panel_rvt70hslnwca0_in: endpoint {
 			remote-endpoint = <&dsi_lvds_bridge_out>;
 		};
 	};

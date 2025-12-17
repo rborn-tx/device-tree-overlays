@@ -81,7 +81,7 @@
 	};
 };
 
-&panel_rvt70hslnwac0 {
+&panel_rvt70hslnwca0 {
 	backlight = <&backlight_lcd1>;
 
 	port {
