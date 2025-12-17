@@ -88,7 +88,7 @@
 		pinctrl-0 = <&pinctrl_i2s_2_bclk_gpio>;
 		/* Verdin GPIO_9_DSI (DSI_1_INT#, SODIMM 17) */
 		interrupt-parent = <&som_gpio_expander>;
-		interrupts = <2 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <2 IRQ_TYPE_EDGE_FALLING>;
 		/* Verdin I2S_2_BCLK (SODIMM 42) */
 		reset-gpios = <&gpio5 6 GPIO_ACTIVE_LOW>;
 	};
