@@ -108,6 +108,10 @@
 &panel_rvt101hvdwc00b {
 	backlight = <&backlight_aquila_dsi>;
 
+	panel-timing {
+		clock-frequency = <70000000>;
+	};
+
 	port {
 		panel_rvt101hvdwc00b_in: endpoint {
 			remote-endpoint = <&dsi_lvds_out>;
