@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * Backlight on DSI connector using PWM0
+ */
+
+#include <dt-bindings/pwm/pwm.h>
+
+&{/} {
+	pwm0_backlight: pwm0-backlight {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* OSM PWM_0 */
+		pwms = <&tpm4 1 6666667 PWM_POLARITY_INVERTED>;
+	};
+};
