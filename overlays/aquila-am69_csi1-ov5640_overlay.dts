@@ -26,7 +26,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pinctrl_gpio_12_csi_1>;
 		/* Aquila GPIO_12_CSI_1 - Camera Connector 24 */
-		gpio = <&main_gpio0 38 GPIO_ACTIVE_HIGH>;
+		gpio = <&main_gpio0 48 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 		regulator-name = "V_CSI";
 		startup-delay-us = <5000>;
