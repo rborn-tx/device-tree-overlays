@@ -79,28 +79,19 @@
 			port@2 {
 				reg = <2>;
 
-				dsi_lvds_bridge_out: endpoint {
-					remote-endpoint = <&panel_in_lp156wf1>;
+				lvds_out_panel_odd: endpoint {
+					remote-endpoint = <&panel_in_odd>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+
+				lvds_out_panel_even: endpoint {
+					remote-endpoint = <&panel_in_even>;
 				};
 			};
 		};
-	};
-
-	touch@4a {
-		compatible = "atmel,maxtouch";
-		reg = <0x4a>;
-		/*
-		 * Verdin GPIO_9_DSI
-		 * (TOUCH_INT#, SODIMM 17, also routed to SN65DSI84 IRQ albeit currently unused)
-		 */
-		interrupt-parent = <&gpio4>;
-		interrupts = <25 IRQ_TYPE_EDGE_FALLING>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_gpio_9_dsi>, <&pinctrl_i2s_2_bclk_touch_reset>;
-		/* Verdin I2S_2_BCLK (TOUCH_RESET#, SODIMM 42) */
-		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
-		vdd-supply = <&reg_dsi_lvds>;
-		status = "okay";
 	};
 };
 
@@ -133,9 +124,24 @@
 &panel_lp156wf1 {
 	backlight = <&backlight_verdin_dsi>;
 
-	port {
-		panel_in_lp156wf1: endpoint {
-			remote-endpoint = <&dsi_lvds_bridge_out>;
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			dual-lvds-odd-pixels;
+			panel_in_odd: endpoint {
+				remote-endpoint = <&lvds_out_panel_odd>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			dual-lvds-even-pixels;
+			panel_in_even: endpoint {
+				remote-endpoint = <&lvds_out_panel_even>;
+			};
 		};
 	};
 };
