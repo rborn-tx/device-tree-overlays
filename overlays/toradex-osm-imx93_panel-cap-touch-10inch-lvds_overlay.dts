@@ -25,7 +25,7 @@
 		brightness-levels = <0 45 63 88 119 158 203 255>;
 		default-brightness-level = <4>;
 		/* OSM GPIO_C_2 */
-		enable-gpios = <&som_gpio_expander 11 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&som_gpio_expander 10 GPIO_ACTIVE_HIGH>;
 		/* OSM PWM_1 */
 		pwms = <&tpm5 2 6666667 PWM_POLARITY_INVERTED>;
 	};
