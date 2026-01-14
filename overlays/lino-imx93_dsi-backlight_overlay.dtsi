@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2026 Toradex
+ *
+ * Backlight for DSI displays on Lino iMX93.
+ */
+
+#include <dt-bindings/pwm/pwm.h>
+
+&{/} {
+	pwm3_backlight: pwm3-backlight {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 45 63 88 119 158 203 255>;
+		default-brightness-level = <4>;
+		/* Lino PWM_3 */
+		pwms = <&tpm6 1 6666667 PWM_POLARITY_INVERTED>;
+	};
+};
