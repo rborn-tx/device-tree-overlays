@@ -58,6 +58,7 @@ dtb-y += colibri-imx8x_spidev_overlay.dtbo
 dtb-y += lino-imx93_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += lino-imx93_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += lino-imx93_dsi-to-hdmi_overlay.dtbo
+dtb-y += lino-imx93_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += lino-imx93_ov5640_overlay.dtbo
 dtb-y += lino-imx93_ov5640-27mhz_overlay.dtbo
 dtb-y += lino-imx93_panel-cap-touch-10inch-lvds_overlay.dtbo
