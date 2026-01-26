@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (C) 2025 Toradex
+ *
+ * SMARC SPI1 CS0 spidev overlay.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "toradex,smarc-imx95";
+};
+
+/* SMARC SPI1 */
+&lpspi4 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	spidev@0 {
+		compatible = "rohm,dh2228fv";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+	};
+};
