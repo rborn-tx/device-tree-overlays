@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (c) Toradex
+ *
+ * Aquila CSI_1 with CSI Camera Module OV5640 with 27MHz Oscillator
+ *
+ * https://developer.toradex.com/hardware/accessories/cameras/csi-camera-module-5mp-ov5640-arducam
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "aquila-am69_csi1-ov5640_overlay.dts"
+
+&clk_csi1_ov5640 {
+	clock-frequency = <27000000>;
+};
