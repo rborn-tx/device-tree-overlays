@@ -102,3 +102,7 @@
 		};
 	};
 };
+
+&pwm0_backlight {
+	enable-gpios = <&som_gpio_expander 13 GPIO_ACTIVE_HIGH>;
+};
