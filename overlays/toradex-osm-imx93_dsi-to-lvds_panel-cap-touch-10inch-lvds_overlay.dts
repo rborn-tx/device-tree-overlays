@@ -22,8 +22,8 @@
 	compatible = "toradex,osm-imx93";
 };
 
-/* I2C on DSI Connector Pins 52/54 */
-&i2c_dsi_2 {
+/* I2C on DSI Connector Pins 4/6 */
+&i2c_dsi_1 {
 	#address-cells = <1>;
 	#size-cells = <0>;
 
