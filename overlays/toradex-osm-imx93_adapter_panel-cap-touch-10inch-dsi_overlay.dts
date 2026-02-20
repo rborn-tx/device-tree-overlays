@@ -64,7 +64,7 @@
 };
 
 &lcdif {
-	assigned-clock-rates = <498000000>, <71142857>, <400000000>, <133333333>;
+	assigned-clock-rates = <650000000>, <65000000>, <400000000>, <133333333>;
 	status = "okay";
 };
 
@@ -90,6 +90,10 @@
 
 &panel_rvt101hvdwc00b {
 	backlight = <&pwm0_backlight>;
+
+	panel-timing {
+		clock-frequency = <65000000>;
+	}
 
 	port {
 		panel_rvt101hvdwc00b_in: endpoint {
