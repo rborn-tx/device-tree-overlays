@@ -56,11 +56,11 @@
 	touch@4a {
 		compatible = "atmel,maxtouch";
 		reg = <0x4a>;
-		/* OSM GPIO_A_5 */
+		/* OSM GPIO_A_1 */
 		interrupt-parent = <&gpio2>;
-		interrupts = <24 IRQ_TYPE_EDGE_FALLING>;
-		/* OSM GPIO_A_4 */
-		reset-gpios = <&gpio2 22 GPIO_ACTIVE_LOW>;
+		interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
+		/* OSM GPIO_A_2 */
+		reset-gpios = <&gpio2 2 GPIO_ACTIVE_LOW>;
 	};
 };
 
