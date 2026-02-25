@@ -56,9 +56,9 @@
 		clocks = <&clk_csi_1_ov5640>;
 		clock-names = "xclk";
 		/* Lino GPIO_5 - Camera Connector 22 (Lino P38) */
-		reset-gpios = <&gpio2 24 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio2 24 GPIO_ACTIVE_LOW>;
 		/* Lino GPIO_6  - Camera Connector 11 (Lino P40) */
-		powerdown-gpios = <&gpio3 26 GPIO_ACTIVE_LOW>;
+		powerdown-gpios = <&gpio3 26 GPIO_ACTIVE_HIGH>;
 		AVDD-supply = <&regulator_camera_csi_1>;
 		DVDD-supply = <&regulator_camera_csi_1>;
 		DOVDD-supply = <&regulator_camera_csi_1>;
