@@ -48,9 +48,9 @@
 		clocks = <&clk_csi_a_ov5640>;
 		clock-names = "xclk";
 		/* OSM GPIO_C_7 */
-		reset-gpios = <&som_gpio_expander 15 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&som_gpio_expander 15 GPIO_ACTIVE_LOW>;
 		/* OSM GPIO_A_6 */
-		powerdown-gpios = <&gpio4 14 GPIO_ACTIVE_LOW>;
+		powerdown-gpios = <&gpio4 14 GPIO_ACTIVE_HIGH>;
 		AVDD-supply = <&regulator_camera_csi_a>;
 		DVDD-supply = <&regulator_camera_csi_a>;
 		DOVDD-supply = <&regulator_camera_csi_a>;
