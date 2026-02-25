@@ -26,7 +26,7 @@
 	regulator_camera_csi_a: regulator-camera-csi-a {
 		compatible = "regulator-fixed";
 		/* OSM GPIO_C_6 */
-		gpios = <&som_gpio_expander 15 GPIO_ACTIVE_HIGH>;
+		gpios = <&som_gpio_expander 14 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 		regulator-name = "V_CSI";
 		startup-delay-us = <5000>;
@@ -48,7 +48,7 @@
 		clocks = <&clk_csi_a_ov5640>;
 		clock-names = "xclk";
 		/* OSM GPIO_C_7 */
-		reset-gpios = <&som_gpio_expander 16 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&som_gpio_expander 15 GPIO_ACTIVE_HIGH>;
 		/* OSM GPIO_A_6 */
 		powerdown-gpios = <&gpio4 14 GPIO_ACTIVE_LOW>;
 		AVDD-supply = <&regulator_camera_csi_a>;
