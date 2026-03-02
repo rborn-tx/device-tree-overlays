@@ -61,6 +61,10 @@
 	};
 };
 
+&pwm3_backlight {
+	enable-gpios = <&adapter_gpio_expander 10 GPIO_ACTIVE_HIGH>;
+};
+
 /* I2C on DSI Connector Pins 4/6 */
 &verdin_i2c_1 {
 	#address-cells = <1>;
