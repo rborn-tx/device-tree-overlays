@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright (c) Toradex
+ *
+ * Disable uart to allow the Cortex-M7 to use it.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "toradex,aquila-imx95";
+};
+
+/* Aquila UART_4 */
+&lpuart2 {
+	status = "reserved";
+};
