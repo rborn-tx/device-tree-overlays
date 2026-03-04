@@ -43,6 +43,7 @@ dtb-y += aquila-imx95_dsi-to-hdmi_overlay.dtbo
 dtb-y += aquila-imx95_dsi-to-lvds_panel-cap-touch-10inch-lvds_overlay.dtbo
 dtb-y += aquila-imx95_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += aquila-imx95_panel-cap-touch-7inch-dsi_overlay.dtbo
+dtb-y += aquila-imx95_reserve-cm7-uart_overlay.dtbo
 dtb-y += aquila-imx95_spi1_spidev_overlay.dtbo
 dtb-y += aquila-imx95_spi2_spidev_overlay.dtbo
 dtb-y += colibri-imx8x_disable-cm40-uart_overlay.dtbo
