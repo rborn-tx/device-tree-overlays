@@ -81,6 +81,7 @@ dtb-y += toradex-smarc-imx8mp_spi0-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi0-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi1-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx8mp_spi1-cs1_spidev_overlay.dtbo
+dtb-y += toradex-smarc-imx95_reserve-cm7-uart_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi0-cs0_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi0-cs1_spidev_overlay.dtbo
 dtb-y += toradex-smarc-imx95_spi1-cs0_spidev_overlay.dtbo
