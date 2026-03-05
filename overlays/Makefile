@@ -141,6 +141,7 @@ dtb-y += verdin-imx95_ov5640_overlay.dtbo
 dtb-y += verdin-imx95_panel-cap-touch-7inch-dsi_overlay.dtbo
 dtb-y += verdin-imx95_panel-cap-touch-10inch-dsi_overlay.dtbo
 dtb-y += verdin-imx95_panel-cap-touch-10inch-lvds_overlay.dtbo
+dtb-y += verdin-imx95_reserve-cm7-uart_overlay.dtbo
 dtb-y += verdin-imx95_spidev_overlay.dtbo
 
 targets += $(dtb-y)
